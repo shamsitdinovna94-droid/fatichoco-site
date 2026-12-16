@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fatichoco.uz/sitemap.xml
