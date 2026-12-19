@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FATI — shokolad atelyesi · Toshkent</title>
+<meta name="claude:search" content="Website of FATI, a handmade chocolate atelier: hero slideshow, filterable collection of hand-painted chocolates, gift boxes, an interactive build-your-own box and an order cart that sends to WhatsApp. Burgundy, emerald and champagne gold with an elegant serif. Uzbek and Russian.">
 <meta name="description" content="FATI — Toshkentdagi shokolad atelyesi. Qo'lda quyilgan va qo'lda bo'yalgan konfetlar, san'at figuralari va sovg'a qutilari. Buyurtma WhatsApp va Telegram orqali.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fatichoco.uz/">
@@ -616,8 +617,9 @@ function msg(){const v=id=>$("#"+id).value.trim();const m=[tx("msg_hi")];
  cart.forEach(c=>{if(c.type==="item"){const lp=linePrice(c);m.push(`• ${lineName(c)} × ${c.q}`+(lp?` = ${fmt(lp)} ${tx("sum")}`:` (${tx("ask")})`))}
   else{const cnt={};c.items.forEach(x=>cnt[x]=(cnt[x]||0)+1);m.push(`• ${lineName(c)} × ${c.q} — ${tx("inbox")}: `+Object.entries(cnt).map(([k,n])=>`${pn(byId(k))}${n>1?" ×"+n:""}`).join(", "))}});
  [["f_name","msg_name"],["f_date","msg_date"],["f_addr","msg_addr"],["f_note","msg_note"]].forEach(([f,k])=>{if(v(f))m.push(`${tx(k)}: ${v(f)}`)});return m.join("\n")}
-function go(ch,t){if(ch==="wa"){window.open("https://wa.me/"+CONTACT.whatsapp+"?text="+encodeURIComponent(t),"_blank");return}
- if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(tx("copied"))).catch(()=>{});window.open("https://t.me/"+CONTACT.telegram,"_blank")}
+function openUrl(u){const w=window.open(u,"_blank");if(!w)location.href=u}
+function go(ch,t){if(ch==="wa"){openUrl("https://wa.me/"+CONTACT.whatsapp+"?text="+encodeURIComponent(t));return}
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(tx("copied"))).catch(()=>{});openUrl("https://t.me/"+CONTACT.telegram)}
 function send(ch){go(ch,msg())}
 function sendCorp(ch){const v=id=>$("#"+id).value.trim();const m=[tx("corp_hi")];["c_comp","c_name","c_qty","c_date","c_budget"].forEach(k=>{if(v(k))m.push(`${tx(k)}: ${v(k)}`)});go(ch,m.join("\n"))}
 let tt;function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)}
