@@ -74,6 +74,7 @@ h2{font-family:Georgia,serif;font-weight:normal;font-size:32px;margin:0 0 8px;co
 .emer h2{color:var(--gold)} .emer .sub{color:#c9d6cf}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 .card{background:rgba(255,255,255,.06);border:1px solid rgba(214,190,138,.3);padding:14px;display:flex;flex-direction:column}
+.pimg{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:10px;border-radius:2px}
 .photo{aspect-ratio:1;background:rgba(214,190,138,.1);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:12px;margin-bottom:10px;text-align:center;padding:8px;opacity:.8}
 .card h3{margin:0 0 2px;font-size:16px;font-weight:600}
 .card .meta{color:#c9d6cf;font-size:13px;flex:1;margin-bottom:8px}
@@ -108,7 +109,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 <body>
 <svg width="0" height="0" style="position:absolute"><symbol id="emb" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="2.2"><polygon id="dd" points=""/><g id="pet"></g></g></symbol></svg>
 
-<div class="draft draft-only">МАКЕТ, не опубликован. Жёлтым: нужно подтвердить. «ИИ-визуал»: картинка сгенерирована, не фото товара. <button onclick="document.body.classList.toggle('clean')">Скрыть/показать отметки</button></div>
+<div class="draft draft-only">МАКЕТ, не опубликован. Жёлтым: нужно подтвердить. Фото со студийной съёмки 18.12. <button onclick="document.body.classList.toggle('clean')">Скрыть/показать отметки</button></div>
 
 <header><div class="wrap">
   <a class="logo" href="#top"><svg class="emb" width="34" height="34"><use href="#emb"/></svg><span><b>FATI</b><small>THE HOUSE OF EDIBLE ART</small></span></a>
@@ -133,7 +134,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
       <a class="btn line" href="#order" data-i="hero_b2"></a>
     </div>
   </div>
-  <div class="himg"><img src="img/hero.jpg" alt="FATI"><span class="ai draft-only">ИИ-визуал</span></div>
+  <div class="himg"><img src="img/hero.jpg" alt="FATI"><span class="ai draft-only">фото 18.12</span></div>
 </div></div>
 
 <section id="coll"><div class="wrap">
@@ -146,7 +147,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 <section id="catalog" class="emer"><div class="wrap">
   <div class="kicker" data-i="cat_k"></div>
   <h2 data-i="cat_t"></h2>
-  <p class="sub"><span data-i="cat_p"></span> <span class="ph draft-only">Цены из чата 13.12 (Баходир), подтвердить. Нужны реальные фото.</span></p>
+  <p class="sub"><span data-i="cat_p"></span> <span class="ph draft-only">Цены из чата 13.12 (Баходир), подтвердить. Фото со съёмки 18.12; у остальных конфет фото пока нет.</span></p>
   <div class="grid" id="itemGrid"></div>
 </div></section>
 
@@ -158,7 +159,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
     <p class="sub" data-i="corp_p"></p>
     <ul><li data-i="corp_l1"></li><li data-i="corp_l2"></li><li data-i="corp_l3"></li></ul>
     <p class="ph draft-only">[Минимальная партия, срок изготовления партии, логотип компании на коробке/открытке: подтвердить у производства]</p>
-    <div class="im"><img src="img/trio.jpg" alt="FATI" loading="lazy"><span class="ai draft-only">ИИ-визуал</span></div>
+    <div class="im"><img src="img/trio.jpg" alt="FATI" loading="lazy"><span class="ai draft-only">фото 18.12</span></div>
   </div>
   <div class="cform">
     <h3 class="serif" style="font-family:Georgia,serif;font-weight:normal;color:var(--bur);font-size:22px;margin:0 0 4px" data-i="corp_ft"></h3>
@@ -237,18 +238,18 @@ const COLLS=[
  {id:"lolazor", img:"img/lolazor.jpg", uz:"Lolazor", ru:"Lolazor",
   d_uz:"Kolleksiya qutisi: 1, 4 yoki 12 dona.", d_ru:"Коллекционная коробка: 1, 4 или 12 конфет.",
   sizes:[{n:1,price:null},{n:4,price:null},{n:12,price:null}]},
- {id:"farhod", pos:"75%", img:"img/farhod.jpg", uz:"Farhod va Shirin", ru:"Фарход и Ширин",
+ {id:"farhod", img:"img/farhod.jpg", uz:"Farhod va Shirin", ru:"Фарход и Ширин",
   d_uz:"Ikki yurak, bitta hikoya. Sovg'a qutisi.", d_ru:"Два сердца, одна история. Подарочная коробка.",
   sizes:[{n:2,price:null}]}
 ];
 const ITEMS=[
  {id:"adras",uz:"Adras",ru:"Адрас",d_uz:"Mango, matcha, yong'oqli pralin",d_ru:"Манго, матча, ореховое пралине",price:null},
- {id:"oreshek",uz:"Oreshek",ru:"Орешек",d_uz:"Karamel va yong'oq",d_ru:"Карамель и орехи",price:30000},
- {id:"shch",uz:"Shchelkunchik",ru:"Щелкунчик",price:40000},
- {id:"ny",uz:"Yangi yil konfetlari",ru:"Новогодние конфеты",d_uz:"Yulduz, qo'ng'iroqcha, etikcha, sovg'a",d_ru:"Звезда, колокольчик, ботинок, подарок",price:40000},
+ {id:"oreshek",img:"img/oreshek.jpg",uz:"Oreshek",ru:"Орешек",d_uz:"Karamel va yong'oq",d_ru:"Карамель и орехи",price:30000},
+ {id:"shch",img:"img/shch.jpg",uz:"Shchelkunchik",ru:"Щелкунчик",price:40000},
+ {id:"ny",img:"img/ny.jpg",uz:"Yangi yil konfetlari",ru:"Новогодние конфеты",d_uz:"Yulduz, qo'ng'iroqcha, etikcha, sovg'a",d_ru:"Звезда, колокольчик, ботинок, подарок",price:40000},
  {id:"matcha",uz:"Matcha tryufel",ru:"Трюфель матча",price:35000},
  {id:"piala",uz:"Piyola konfeti",ru:"Конфета Пиала",price:40000},
- {id:"hurma",uz:"Xurmoli konfet",ru:"Корпусная с хурмой",price:40000},
+ {id:"hurma",img:"img/hurma.jpg",uz:"Xurmoli konfet",ru:"Корпусная с хурмой",price:40000},
  {id:"pist",uz:"Pistali karamel",ru:"Карамельная с фисташкой",price:50000},
  {id:"shar",uz:"Sharcha",ru:"Шарик",price:25000},
  {id:"elka",uz:"Archa-plitka",ru:"Ёлка-плитка",price:80000}
@@ -311,11 +312,11 @@ function render(){
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-i]").forEach(e=>{const v=tx(e.dataset.i);if(PH[v]){if(PROD){const d=e.closest('details');if(d)d.style.display='none';e.textContent='';}else e.innerHTML='<span class="ph">'+PH[v]+'</span>';}else e.textContent=v});
  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
- document.getElementById("collGrid").innerHTML=COLLS.map(c=>`<div class="cc"><div class="im"><img src="${c.img}" alt="FATI ${c[lang]}" loading="lazy" style="object-position:center ${c.pos||'50%'}"><span class="ai draft-only">ИИ-визуал</span></div>
+ document.getElementById("collGrid").innerHTML=COLLS.map(c=>`<div class="cc"><div class="im"><img src="${c.img}" alt="FATI ${c[lang]}" loading="lazy" style="object-position:center ${c.pos||'50%'}"><span class="ai draft-only">фото 18.12</span></div>
   <div class="bd"><h3>${c[lang]}</h3><div class="meta">${c["d_"+lang]} <span class="ph draft-only">${DRAFT[c.id]||""}</span></div>
   ${c.sizes.map(s=>`<div class="sz"><div><div class="nm">${s.n?tx("pcs").replace("{n}",s.n):tx("set")}</div><div class="pr">${priceH(s.price)}</div></div>${qty(c.id+"_"+s.n)}</div>`).join("")}
   </div></div>`).join("");
- document.getElementById("itemGrid").innerHTML=ITEMS.map(i=>`<div class="card"><div class="photo">${PROD?'<svg width="54" height="54"><use href="#emb"/></svg>':(lang==="uz"?"Foto":"Фото")+": "+i[lang]}</div>
+ document.getElementById("itemGrid").innerHTML=ITEMS.map(i=>`<div class="card">${i.img?`<img class="pimg" src="${i.img}" alt="${i[lang]}" loading="lazy">`:`<div class="photo">${PROD?'<svg width="54" height="54"><use href="#emb"/></svg>':(lang==="uz"?"Foto":"Фото")+": "+i[lang]}</div>`}
   <h3>${i[lang]}</h3><div class="meta">${i["d_"+lang]||""}</div><div class="price">${priceH(i.price)}</div>${qty(i.id)}</div>`).join("");
  summary();
  if(PROD){const f=document.querySelector(".faq");if(f&&![...f.querySelectorAll("details")].some(d=>d.style.display!=="none"))f.style.display="none";}
