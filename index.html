@@ -281,7 +281,20 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
 .df{padding:18px 26px 24px;border-top:1px solid #e0d4c2;background:#fff}
 .df .tot{display:flex;justify-content:space-between;font-family:var(--serif);font-size:24px;margin-bottom:12px}
 .df input,.df textarea,.cform input,.cform textarea{width:100%;padding:12px 14px;border:1px solid #d8cab4;background:var(--iv);font:inherit;font-size:14px;margin-bottom:8px}
-.df .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.drawer{position:fixed}.dform{padding:6px 0 10px}.dform h4{font-family:var(--serif);font-weight:500;font-size:21px;margin:18px 0 10px;color:var(--bur)}
+.dform label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:10px}
+.dform input,.dform textarea{display:block;width:100%;margin-top:4px;padding:12px 14px;border:1px solid #d8cab4;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+.dform input:focus,.dform textarea:focus{outline:2px solid var(--gold);outline-offset:0}
+.dform .bad{border-color:#b3261e;background:#fff6f5}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.seg4{grid-template-columns:1fr 1fr}
+.seg button{padding:12px 8px;border:1px solid #d8cab4;background:#fff;font-size:13.5px;min-height:44px}
+.seg button.on{background:var(--bur);border-color:var(--bur);color:var(--iv)}
+.ferr{color:#b3261e;font-size:13px;min-height:0;margin-bottom:6px}.ferr:empty{display:none}
+.done{position:absolute;inset:0;background:var(--iv);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;gap:10px}
+.done.on{display:flex}.done h3{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--bur)}.done p{color:var(--mut);max-width:320px}.done b{color:var(--ink);letter-spacing:.06em}
+.dmark{width:64px;height:64px;border-radius:50%;background:var(--bur);color:var(--gold);display:grid;place-items:center;font-size:30px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:80;width:56px;height:56px;border-radius:50%;background:#1fae5a;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.fab svg{width:28px;height:28px}
 .sendrow{display:flex;gap:8px;margin-top:6px}
 .sendrow .btn{flex:1;justify-content:center;padding:14px 10px}
 .wa{background:#1fae5a;color:#fff}.wa:hover{background:#178a47}
@@ -463,15 +476,30 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer">
  <div class="dh"><h3 data-i="d_t"></h3><button id="dclose" style="font-size:28px;color:var(--bur)" aria-label="close">×</button></div>
- <div class="db" id="dbody"></div>
+ <div class="db">
+  <div id="dbody"></div>
+  <div class="dform" id="dform">
+   <h4 data-i="f_who"></h4>
+   <label><span data-i="f_name"></span> *<input id="f_name" autocomplete="name"></label>
+   <label><span data-i="f_phone"></span> *<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 __ ___ __ __"></label>
+   <h4 data-i="f_how"></h4>
+   <div class="seg" id="f_dlv"><button type="button" data-v="dlv" class="on" data-i="o_dlv"></button><button type="button" data-v="pick" data-i="o_pick"></button></div>
+   <label id="addrWrap"><span data-i="f_addr"></span> *<input id="f_addr" autocomplete="street-address"></label>
+   <label><span data-i="f_date"></span> *<input id="f_date" type="date"></label>
+   <h4 data-i="f_pay"></h4>
+   <div class="seg seg4" id="f_pay"><button type="button" data-v="card" class="on" data-i="o_card"></button><button type="button" data-v="click" data-i="o_click"></button><button type="button" data-v="payme" data-i="o_payme"></button><button type="button" data-v="cash" data-i="o_cash"></button></div>
+   <label><span data-i="f_note"></span><textarea id="f_note" rows="2"></textarea></label>
+  </div>
+ </div>
  <div class="df">
   <div class="tot"><span data-i="total"></span><span id="dtot"></span></div>
-  <div class="row"><input id="f_name" data-ph="f_name"><input id="f_date" data-ph="f_date"></div>
-  <input id="f_addr" data-ph="f_addr"><textarea id="f_note" rows="2" data-ph="f_note"></textarea>
-  <div class="sendrow"><button class="btn wa" onclick="send('wa')">WhatsApp</button><button class="btn tg tgonly" onclick="send('tg')">Telegram</button></div>
+  <p class="ferr" id="ferr"></p>
+  <div class="sendrow"><button class="btn wa" onclick="send('wa')" data-i="send_wa"></button><button class="btn tg tgonly" onclick="send('tg')">Telegram</button></div>
   <p class="note" data-i="d_note"></p>
  </div>
+ <div class="done" id="done"><div class="dmark">✓</div><h3 data-i="ok_t"></h3><p><span data-i="ok_no"></span> <b id="okNo"></b></p><p data-i="ok_p"></p><button class="btn btn-dark" id="okNew" data-i="ok_new"></button><button class="btn btn-line" id="okAgain" data-i="ok_again" style="margin-top:8px"></button></div>
 </aside>
+<a class="fab" id="fab" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.5-.3z"/></svg></a>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -520,16 +548,16 @@ uz:{n1:"Atelye",n2:"Kolleksiya",n3:"Qutilar",n4:"Qutini yig'ing",n5:"Korporativ"
  c_k:"Kolleksiya",c_t:"Kichik <i>san'at</i> asarlari",all:"Barchasi",art:"San'at figuralari",bon:"Konfetlar",ny:"Yangi yil",
  k_k:"Kesimda",k_t:"Ichida — <i>sir</i>",k1:"Karamel va yong'oq",k2:"Ikki qatlamli to'ldirma",k3:"Yupqa qobiq, yumshoq ichki qism",k4:"Oq shokoladdagi gul",k5:"Kofe stakancha",k6:"Qatlam-qatlam",
  b_k:"Sovg'a qutilari",b_t:"Ochilganda <i>hayratlantiradi</i>",b_p:"Konfetlar qo'lda yig'ilgan qutilarda: 4 donalik qalamdon, 16 va 20 donalik qutilar. Qopqoqdagi rasm — alohida sovg'a.",
- bx20:"20 dona",bx20s:"Tabriknoma bilan quti",bx16:"16 dona",bx16s:"Bog' rasmli qopqoq",bx4:"4 dona",bx4s:"FATI qalamdoni",b_note:"Quti narxi tarkibga bog'liq. Narxini WhatsApp orqali so'rang.",
+ bx20:"20 dona",bx20s:"Tabriknoma bilan quti",bx16:"16 dona",bx16s:"Bog' rasmli qopqoq",bx4:"4 dona",bx4s:"FATI qalamdoni",b_note:"Hozircha 4, 16 va 20 donalik qutilar bor, yangi o'lchamlar tez orada. Quti narxi tarkibga bog'liq, menejer aytadi.",
  m_k:"Interaktiv",m_t:"Qutini <i>o'zingiz</i> yig'ing",m_fill:"To'ldirildi",m_hint:"Konfetni bosing, u qutiga tushadi. Qutidagi konfetni bosib, olib tashlang.",m_add:"Buyurtmaga qo'shish",m_rand:"Shokoladchi tanlovi",m_clr:"Tozalash",
  o_k:"Korporativ mijozlarga",o_t:"Jamoa va hamkorlar uchun <i>sovg'alar</i>",o1:"Yangi yil, 8-mart va bayramlar uchun sovg'alar",o2:"Kolleksiyalardan tanlov yoki alohida to'plam",o3:"Bitta hisob-faktura va kelishilgan sanaga yetkazish",
  c_comp:"Kompaniya",c_name:"Ism va lavozim",c_qty:"Nechta sovg'a",c_date:"Qaysi sanaga",c_budget:"Bitta sovg'a uchun byudjet",corp_hi:"Assalomu alaykum! Saytdan korporativ so'rov:",
  w_k:"Buyurtma",w_t:"Qanday <i>buyurtma</i> beriladi",s1:"Konfet yoki qutini tanlang",s2:"WhatsApp tugmasini bosing — buyurtma matni tayyor",s3:"Menejer tasdiqlaydi va to'lov ma'lumotini yuboradi",s4:"Belgilangan kunda yetkazib beramiz",
  q1:"Qanday to'lash mumkin?",a1:"Naqd pul, Payme yoki Click. To'lov menejer buyurtmani tasdiqlagandan keyin.",q2:"Narxlar qayerda?",a2:"Ba'zi narxlar kartochkada ko'rsatilgan. Qolganlari tarkibga bog'liq: WhatsApp'da yozing, darhol javob beramiz.",q3:"Tarkib va allergenlar",a3:"Har bir konfet kartochkasida tarkibi yozilgan. Shokoladda sut bor, ayrim konfetlarda yong'oq va kataifi (bug'doy). Allergiya bo'lsa, buyurtmada yozing.",q4:"Toshkentdan tashqariga yetkazasizmi?",a4:"WhatsApp orqali yozing, imkoniyatni aytamiz.",
  ig:"Instagram'da kuzatish",f_big:"Ta'mga aylangan san'at",f_c:"Aloqa",f_n:"Bo'limlar",city:"Toshkent, O'zbekiston",f_hand:"Qo'lda yaratilgan",
- addcart:"Buyurtmaga",tobox:"Qutiga solish",d_t:"Buyurtma",total:"Jami",empty:"Hali hech narsa tanlanmagan",f_name:"Ismingiz",f_date:"Sana",f_addr:"Manzil (tuman)",f_note:"Izoh: tabrik matni, istaklar",d_note:"To'lov faqat menejer tasdiqlagandan keyin. Telegram'da matn nusxalanadi.",
+ addcart:"Buyurtmaga",tobox:"Qutiga solish",d_t:"Buyurtma",total:"Jami",empty:"Hali hech narsa tanlanmagan",f_name:"Ismingiz",f_date:"Qaysi kunga",f_addr:"Manzil (tuman, ko'cha, mo'ljal)",f_note:"Izoh: tabrik matni, istaklar",d_note:"Narx va yetkazish menejer tasdiqlagandan keyin aniqlanadi. To'lov faqat tasdiqdan keyin.",f_who:"Siz haqingizda",f_phone:"Telefon",f_how:"Qabul qilish",o_dlv:"Yetkazib berish",o_pick:"Olib ketish",f_pay:"To'lov usuli",o_card:"Karta orqali",o_click:"Click",o_payme:"Payme",o_cash:"Naqd",send_wa:"WhatsApp orqali yuborish",e_cart:"Avval konfet yoki quti tanlang",e_req:"Belgilangan maydonlarni to'ldiring",e_phone:"Telefon raqamini to'liq yozing",ok_t:"Rahmat!",ok_no:"Buyurtma raqami:",ok_p:"Buyurtma WhatsApp'da ochildi. Xabarni yuboring, menejer narx va yetkazishni tasdiqlaydi.",ok_new:"Yangi buyurtma",ok_again:"Qayta yuborish",msg_no:"Buyurtma №",msg_phone:"Telefon",msg_how:"Qabul qilish",msg_pay:"To'lov",
  ask:"narxi so'rov bo'yicha",sum:"so'm",size:"O'lcham",mm:"mm",comp:"Tarkib",price:"Narx",added:"Buyurtmaga qo'shildi",boxadded:"Quti buyurtmaga qo'shildi",boxfull:"Quti to'ldi",boxempty:"Avval qutiga konfet soling",copied:"Matn nusxalandi — Telegram chatiga joylang",
- msg_hi:"Assalomu alaykum! Saytdan buyurtma:",msg_name:"Ism",msg_date:"Sana",msg_addr:"Manzil",msg_note:"Izoh",box:"Quti",inbox:"ichida",pcs:"dona"},
+ msg_hi:"Assalomu alaykum! Saytdan buyurtma (fatichoco.uz)",msg_name:"Ism",msg_date:"Sana",msg_addr:"Manzil",msg_note:"Izoh",box:"Quti",inbox:"ichida",pcs:"dona"},
 ru:{n1:"Ателье",n2:"Коллекция",n3:"Коробки",n4:"Собрать коробку",n5:"Корпоративным",n6:"Заказ",
  h_k:"Chocolate atelier · Ташкент",h_1:"Искусство,",h_2:"которое можно попробовать",h_p:"Каждую конфету отливают, наполняют и расписывают вручную. Авторский шоколад, созданный для подарка.",h_b1:"Смотреть коллекцию",h_b2:"Собрать коробку",scroll:"Вниз",
  marq:["Ручная отливка","Ручная роспись","Шоколад Callebaut","Золотой кандурин","Ташкент"],
@@ -538,16 +566,16 @@ ru:{n1:"Ателье",n2:"Коллекция",n3:"Коробки",n4:"Собра
  c_k:"Коллекция",c_t:"Маленькие <i>произведения</i> искусства",all:"Все",art:"Арт-фигуры",bon:"Конфеты",ny:"Новый год",
  k_k:"В разрезе",k_t:"Внутри — <i>секрет</i>",k1:"Карамель и грецкий орех",k2:"Двухслойная начинка",k3:"Тонкая оболочка, нежная середина",k4:"Цветок из белого шоколада",k5:"Кофейный стаканчик",k6:"Слой за слоем",
  b_k:"Подарочные коробки",b_t:"Удивляет, <i>когда открывают</i>",b_p:"Конфеты собраны вручную в коробки: пенал на 4, коробки на 16 и 20. Рисунок на крышке — отдельный подарок.",
- bx20:"20 конфет",bx20s:"Коробка с открыткой",bx16:"16 конфет",bx16s:"Крышка с садом",bx4:"4 конфеты",bx4s:"Пенал FATI",b_note:"Цена коробки зависит от состава. Уточните в WhatsApp.",
+ bx20:"20 конфет",bx20s:"Коробка с открыткой",bx16:"16 конфет",bx16s:"Крышка с садом",bx4:"4 конфеты",bx4s:"Пенал FATI",b_note:"Сейчас есть коробки на 4, 16 и 20 конфет, новые размеры скоро. Цена коробки зависит от состава, её назовёт менеджер.",
  m_k:"Интерактив",m_t:"Соберите коробку <i>сами</i>",m_fill:"Заполнено",m_hint:"Нажмите на конфету, и она ляжет в коробку. Нажмите на конфету в коробке, чтобы убрать.",m_add:"Добавить в заказ",m_rand:"Выбор шоколатье",m_clr:"Очистить",
  o_k:"Корпоративным клиентам",o_t:"Подарки для команды <i>и партнёров</i>",o1:"Подарки к Новому году, 8 марта и праздникам",o2:"Подбор из коллекции или отдельный набор",o3:"Один счёт и доставка к согласованной дате",
  c_comp:"Компания",c_name:"Имя и должность",c_qty:"Сколько подарков",c_date:"К какой дате",c_budget:"Бюджет на 1 подарок",corp_hi:"Здравствуйте! Корпоративный запрос с сайта:",
  w_k:"Заказ",w_t:"Как <i>заказать</i>",s1:"Выберите конфеты или коробку",s2:"Нажмите WhatsApp — текст заказа готов",s3:"Менеджер подтвердит и пришлёт реквизиты",s4:"Доставим в выбранный день",
  q1:"Как оплатить?",a1:"Наличные, Payme или Click. Оплата после подтверждения заказа менеджером.",q2:"Где цены?",a2:"Часть цен указана в карточках. Остальные зависят от состава: напишите в WhatsApp, ответим сразу.",q3:"Состав и аллергены",a3:"Состав указан в карточке каждой конфеты. В шоколаде есть молоко, в части конфет орехи и катаифи (пшеница). Если есть аллергия, напишите в заказе.",q4:"Доставляете за пределы Ташкента?",a4:"Напишите в WhatsApp, подскажем возможности.",
  ig:"Смотреть Instagram",f_big:"Искусство, которое можно попробовать",f_c:"Контакты",f_n:"Разделы",city:"Ташкент, Узбекистан",f_hand:"Сделано вручную",
- addcart:"В заказ",tobox:"В коробку",d_t:"Заказ",total:"Итого",empty:"Пока ничего не выбрано",f_name:"Ваше имя",f_date:"Дата",f_addr:"Адрес (район)",f_note:"Комментарий: текст открытки, пожелания",d_note:"Оплата только после подтверждения менеджером. В Telegram текст копируется.",
+ addcart:"В заказ",tobox:"В коробку",d_t:"Заказ",total:"Итого",empty:"Пока ничего не выбрано",f_name:"Ваше имя",f_date:"К какому дню",f_addr:"Адрес (район, улица, ориентир)",f_note:"Комментарий: текст открытки, пожелания",d_note:"Цену и доставку подтвердит менеджер. Оплата только после подтверждения.",f_who:"О вас",f_phone:"Телефон",f_how:"Получение",o_dlv:"Доставка",o_pick:"Самовывоз",f_pay:"Способ оплаты",o_card:"Перевод на карту",o_click:"Click",o_payme:"Payme",o_cash:"Наличные",send_wa:"Отправить в WhatsApp",e_cart:"Сначала выберите конфеты или коробку",e_req:"Заполните поля со звёздочкой",e_phone:"Укажите телефон полностью",ok_t:"Спасибо!",ok_no:"Номер заказа:",ok_p:"Заказ открылся в WhatsApp. Отправьте сообщение, и менеджер подтвердит цену и доставку.",ok_new:"Новый заказ",ok_again:"Отправить ещё раз",msg_no:"Заказ №",msg_phone:"Телефон",msg_how:"Получение",msg_pay:"Оплата",
  ask:"цена по запросу",sum:"сум",size:"Размер",mm:"мм",comp:"Состав",price:"Цена",added:"Добавлено в заказ",boxadded:"Коробка добавлена в заказ",boxfull:"Коробка заполнена",boxempty:"Сначала положите конфеты",copied:"Текст скопирован — вставьте в чат Telegram",
- msg_hi:"Здравствуйте! Заказ с сайта:",msg_name:"Имя",msg_date:"Дата",msg_addr:"Адрес",msg_note:"Комментарий",box:"Коробка",inbox:"внутри",pcs:"шт"}};
+ msg_hi:"Здравствуйте! Заказ с сайта fatichoco.uz",msg_name:"Имя",msg_date:"Дата",msg_addr:"Адрес",msg_note:"Комментарий",box:"Коробка",inbox:"внутри",pcs:"шт"}};
 
 let lang="uz",filter="all";const cart=[];let curBox="b16",slots=[];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -599,7 +627,7 @@ function flyFrom(el,src){if(!el)return;const r=el.getBoundingClientRect(),t=$("#
  requestAnimationFrame(()=>{f.style.left=t.left+t.width/2-10+"px";f.style.top=t.top+t.height/2-10+"px";f.style.width="20px";f.style.height="20px";f.style.opacity=".3"});setTimeout(()=>f.remove(),850)}
 function lineName(c){if(c.type==="item")return pn(byId(c.id));const b=BOXES[c.box];return b[lang]}
 function linePrice(c){if(c.type==="item"){const p=byId(c.id).price;return p?p*c.q:null}return null}
-function renderCart(){
+function renderCart(){save();
  const n=cart.reduce((a,c)=>a+c.q,0);$("#cartN").textContent=n;$("#cartN").classList.toggle("on",n>0);
  if(!cart.length){$("#dbody").innerHTML=`<p class="empty">${tx("empty")}</p>`;$("#dtot").textContent="";return}
  $("#dbody").innerHTML=cart.map((c,i)=>{const img=c.type==="item"?byId(c.id).img:(c.items[0]?byId(c.items[0]).img:"p140");const lp=linePrice(c);
@@ -613,14 +641,44 @@ function renderCart(){
 const openCart=()=>{$("#drawer").classList.add("open");$("#shade").classList.add("open")};
 const closeCart=()=>{$("#drawer").classList.remove("open");$("#shade").classList.remove("open")};
 $("#cartBtn").onclick=openCart;$("#dclose").onclick=closeCart;$("#shade").onclick=closeCart;
-function msg(){const v=id=>$("#"+id).value.trim();const m=[tx("msg_hi")];
+const val=id=>$("#"+id).value.trim();
+function segV(id){const b=$("#"+id+" .on");return b?b.dataset.v:""}
+function orderNo(){const d=new Date(),z=n=>String(n).padStart(2,"0");return "F"+String(d.getFullYear()).slice(2)+z(d.getMonth()+1)+z(d.getDate())+"-"+z(d.getHours())+z(d.getMinutes())+String(Math.floor(Math.random()*90+10))}
+let lastNo="",lastMsg="";
+function msg(no){const m=[tx("msg_hi"),`${tx("msg_no")} ${no}`,""];
  cart.forEach(c=>{if(c.type==="item"){const lp=linePrice(c);m.push(`• ${lineName(c)} × ${c.q}`+(lp?` = ${fmt(lp)} ${tx("sum")}`:` (${tx("ask")})`))}
   else{const cnt={};c.items.forEach(x=>cnt[x]=(cnt[x]||0)+1);m.push(`• ${lineName(c)} × ${c.q} — ${tx("inbox")}: `+Object.entries(cnt).map(([k,n])=>`${pn(byId(k))}${n>1?" ×"+n:""}`).join(", "))}});
- [["f_name","msg_name"],["f_date","msg_date"],["f_addr","msg_addr"],["f_note","msg_note"]].forEach(([f,k])=>{if(v(f))m.push(`${tx(k)}: ${v(f)}`)});return m.join("\n")}
+ const tot=$("#dtot").textContent;if(tot)m.push(`${tx("total")}: ${tot}`);m.push("");
+ const dlv=segV("f_dlv");
+ m.push(`${tx("msg_name")}: ${val("f_name")}`,`${tx("msg_phone")}: ${val("f_phone")}`,`${tx("msg_how")}: ${tx(dlv==="pick"?"o_pick":"o_dlv")}`);
+ if(dlv!=="pick")m.push(`${tx("msg_addr")}: ${val("f_addr")}`);
+ m.push(`${tx("msg_date")}: ${val("f_date").split("-").reverse().join(".")}`,`${tx("msg_pay")}: ${tx("o_"+segV("f_pay"))}`);
+ if(val("f_note"))m.push(`${tx("msg_note")}: ${val("f_note")}`);return m.join("\n")}
+function check(){$$("#dform .bad").forEach(e=>e.classList.remove("bad"));
+ if(!cart.length)return tx("e_cart");
+ const need=["f_name","f_phone","f_date"];if(segV("f_dlv")!=="pick")need.push("f_addr");
+ const miss=need.filter(id=>!val(id));miss.forEach(id=>$("#"+id).classList.add("bad"));
+ if(miss.length){$("#"+miss[0]).focus();return tx("e_req")}
+ if(val("f_phone").replace(/\D/g,"").length<9){$("#f_phone").classList.add("bad");$("#f_phone").focus();return tx("e_phone")}
+ return ""}
 function openUrl(u){const w=window.open(u,"_blank");if(!w)location.href=u}
 function go(ch,t){if(ch==="wa"){openUrl("https://wa.me/"+CONTACT.whatsapp+"?text="+encodeURIComponent(t));return}
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(tx("copied"))).catch(()=>{});openUrl("https://t.me/"+CONTACT.telegram)}
-function send(ch){go(ch,msg())}
+function send(ch){const e=check();$("#ferr").textContent=e;if(e)return;
+ lastNo=orderNo();lastMsg=msg(lastNo);save();go(ch,lastMsg);$("#okNo").textContent=lastNo;$("#done").classList.add("on")}
+$("#okAgain").onclick=()=>go("wa",lastMsg);
+$("#okNew").onclick=()=>{cart.length=0;["f_note"].forEach(id=>$("#"+id).value="");$("#done").classList.remove("on");renderCart();closeCart()};
+$$(".seg").forEach(g=>g.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+ if(g.id==="f_dlv")$("#addrWrap").style.display=b.dataset.v==="pick"?"none":"";save()}));
+(()=>{const d=new Date();d.setDate(d.getDate()+1);$("#f_date").min=d.toISOString().slice(0,10)})();
+const KEY="fati_order_v1";
+function save(){try{localStorage.setItem(KEY,JSON.stringify({cart,f:Object.fromEntries(["f_name","f_phone","f_addr","f_date","f_note"].map(id=>[id,val(id)])),dlv:segV("f_dlv"),pay:segV("f_pay")}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;
+ (d.cart||[]).forEach(c=>{if(c.type==="item"?byId(c.id):(BOXES[c.box]&&c.items.every(byId)))cart.push(c)});
+ Object.entries(d.f||{}).forEach(([k,v])=>{if($("#"+k))$("#"+k).value=v});
+ [["f_dlv",d.dlv],["f_pay",d.pay]].forEach(([g,v])=>{const b=$(`#${g} [data-v="${v}"]`);if(b)b.click()})}catch(e){}}
+$("#dform").addEventListener("input",ev=>{ev.target.classList.remove("bad");$("#ferr").textContent="";save()});
+$("#fab").href="https://wa.me/"+CONTACT.whatsapp;
 function sendCorp(ch){const v=id=>$("#"+id).value.trim();const m=[tx("corp_hi")];["c_comp","c_name","c_qty","c_date","c_budget"].forEach(k=>{if(v(k))m.push(`${tx(k)}: ${v(k)}`)});go(ch,m.join("\n"))}
 let tt;function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)}
 
@@ -669,7 +727,7 @@ const cur=$("#cur");if(matchMedia("(hover:hover)").matches){addEventListener("mo
  document.addEventListener("mouseover",e=>cur.classList.toggle("big",!!e.target.closest(".pc,.bx,.hscroll figure,.igrid a")))}
 
 try{const l=localStorage.getItem("fati_lang");if(l&&T[l])lang=l}catch(e){}
-i18n();observe();onScroll();
+load();i18n();observe();onScroll();
 addEventListener("load",()=>{setTimeout(()=>{$("#loader").classList.add("done");$(".hero").classList.add("go")},900)});
 setTimeout(()=>{$("#loader").classList.add("done");$(".hero").classList.add("go")},3500);
 </script>
