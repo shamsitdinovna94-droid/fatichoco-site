@@ -302,6 +302,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
 .dform input,.dform textarea{display:block;width:100%;margin-top:4px;padding:12px 14px;border:1px solid #d8cab4;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
 .dform input:focus,.dform textarea:focus{outline:2px solid var(--gold);outline-offset:0}
 .dform .bad{border-color:#b3261e;background:#fff6f5}
+.dhint{font-size:12px;color:var(--mut);margin:-4px 0 10px}
 .dform .row2{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.seg4{grid-template-columns:1fr 1fr}
 .seg button{padding:12px 8px;border:1px solid #d8cab4;background:#fff;font-size:13.5px;min-height:44px}
@@ -532,8 +533,10 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
    <label><span data-i="f_phone"></span> *<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 __ ___ __ __"></label>
    <h4 data-i="f_how"></h4>
    <div class="seg" id="f_dlv"><button type="button" data-v="dlv" class="on" data-i="o_dlv"></button><button type="button" data-v="pick" data-i="o_pick"></button></div>
+   <p class="dhint" id="dlvNote" data-i="dlv_note"></p>
    <label id="addrWrap"><span data-i="f_addr"></span> *<input id="f_addr" autocomplete="street-address"></label>
    <div class="row2"><label><span data-i="f_date"></span> *<input id="f_date" type="date"></label><label><span data-i="f_time"></span><input id="f_time" type="time"></label></div>
+   <p class="dhint" id="dhint"></p>
    <input id="f_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
    <h4 data-i="f_pay"></h4>
    <div class="seg seg4" id="f_pay"><button type="button" data-v="card" class="on" data-i="o_card"></button><button type="button" data-v="click" data-i="o_click"></button><button type="button" data-v="payme" data-i="o_payme"></button><button type="button" data-v="cash" data-i="o_cash"></button></div>
@@ -554,7 +557,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
 
 <script>
 /* ============ НАСТРОЙКИ ============ */
-const CONTACT={whatsapp:"998906764454",telegram:"",orderApi:""}; // orderApi: адрес приёма заказов (Apps Script), пусто = только WhatsApp; // telegram: username без @, пусто = кнопка скрыта
+const CONTACT={whatsapp:"998906764454",telegram:"",orderApi:"https://script.google.com/macros/s/AKfycbzJAlF2kmyBcGYBsYmuSn7zRqdn_Ep_BnHGDJwBpEFKpiwTDagfIZMnoRxAvQZY_sBOXQ/exec"}; // orderApi: адрес приёма заказов (Apps Script), пусто = только WhatsApp; // telegram: username без @, пусто = кнопка скрыта
 /* Продукты: фото со съёмки 18.12. price:null = «цена по запросу». Составы из техкарт (каталог v2). */
 const P=[
  {id:"echki",img:"p154",cat:"art",uz:"Oltin Echki",ru:"Золотая козочка",sz:"≈ 70 × 78",d_uz:"Callebaut sutli shokoladi. Ichida kataifi va pista. Oltin kandurin bilan bezatilgan.",d_ru:"Молочный шоколад Callebaut. Внутри катаифи и фисташка. Золотой кандурин.",price:100000},
@@ -607,10 +610,10 @@ uz:{n1:"Atelye",n2:"Kolleksiya",n3:"Qutilar",n4:"Qutini yig'ing",n5:"Korporativ"
  cal_h:"Yaqin bayramlar: qachongacha buyurtma berish kerak",l_note:"Muddat dizayn kelishilgan va oldindan to'lov qilingan kundan hisoblanadi. Aniq sanani to'lovdan oldin tasdiqlaymiz.",l_coop:"Hamkorlik va korporativ buyurtmalar uchun:",
  c_fmt:"Format",l_ready:"Tayyor quti",l_own:"Sizning dizayningiz",l_by:"gacha",l_late:"muddat o'tdi, yozing",l_approx:"sana taxminiy",o_t:"Jamoa va hamkorlar uchun <i>sovg'alar</i>",o1:"Yangi yil, 8-mart va bayramlar uchun sovg'alar",o2:"Kolleksiyalardan tanlov yoki alohida to'plam",o3:"Bitta hisob-faktura va kelishilgan sanaga yetkazish",
  c_comp:"Kompaniya",c_name:"Ism va lavozim",c_qty:"Nechta sovg'a",c_date:"Qaysi sanaga",c_budget:"Bitta sovg'a uchun byudjet",corp_hi:"Assalomu alaykum! Saytdan korporativ so'rov:",
- w_k:"Buyurtma",w_t:"Qanday <i>buyurtma</i> beriladi",s1:"Konfet yoki qutini tanlang",s2:"Savatda ism, telefon va sanani yozing, WhatsApp'ga yuboring",s3:"Menejer tasdiqlaydi va to'lov ma'lumotini yuboradi",s4:"Belgilangan kunda yetkazib beramiz",
+ w_k:"Buyurtma",w_t:"Qanday <i>buyurtma</i> beriladi",s1:"Konfet yoki qutini tanlang",s2:"Savatda ism, telefon va sanani yozing, WhatsApp'ga yuboring",s3:"Menejer tasdiqlaydi va to'lov ma'lumotini yuboradi",s4:"Toshkent bo'ylab belgilangan kunda yetkazamiz, kuryer haqini mijoz to'laydi",
  q1:"Qanday to'lash mumkin?",a1:"Kartaga o'tkazma, Click, Payme yoki naqd pul. To'lov menejer buyurtmani tasdiqlagandan keyin.",q2:"Narxlar qayerda?",a2:"Har bir konfetning narxi kartochkasida ko'rsatilgan. Quti narxini buyurtmada aytamiz.",q3:"Tarkib va allergenlar",a3:"Har bir konfet kartochkasida tarkibi yozilgan. Shokoladda sut bor, ayrim konfetlarda yong'oq va kataifi (bug'doy). Allergiya bo'lsa, buyurtmada yozing.",q4:"Toshkentdan tashqariga yetkazasizmi?",a4:"WhatsApp orqali yozing, imkoniyatni aytamiz.",
  ig:"Instagram'da kuzatish",f_big:"Ta'mga aylangan san'at",f_c:"Aloqa",f_n:"Bo'limlar",city:"Toshkent, O'zbekiston",f_hand:"Qo'lda yaratilgan",
- addcart:"Buyurtmaga",tobox:"Qutiga solish",d_t:"Buyurtma",total:"Jami",empty:"Hali hech narsa tanlanmagan",f_name:"Ismingiz",f_date:"Qaysi kunga",f_addr:"Manzil (tuman, ko'cha, mo'ljal)",f_note:"Izoh: tabrik matni, istaklar",d_note:"Narx va yetkazish menejer tasdiqlagandan keyin aniqlanadi. To'lov faqat tasdiqdan keyin.",f_who:"Siz haqingizda",f_phone:"Telefon",f_how:"Qabul qilish",o_dlv:"Yetkazib berish",o_pick:"Olib ketish",f_pay:"To'lov usuli",o_card:"Karta orqali",o_click:"Click",o_payme:"Payme",o_cash:"Naqd",send_wa:"WhatsApp orqali yuborish",e_cart:"Avval konfet yoki quti tanlang",e_req:"Belgilangan maydonlarni to'ldiring",e_phone:"Telefon raqamini to'liq yozing",ok_t:"Rahmat!",ok_no:"Buyurtma raqami:",ok_p:"Buyurtma WhatsApp'da ochildi. Xabarni yuboring, menejer narx va yetkazishni tasdiqlaydi.",ok_new:"Yangi buyurtma",f_time:"Vaqti (ixtiyoriy)",sending:"Yuborilmoqda...",ok_api:"Buyurtma qabul qilindi. Holati va to'lov haqida Telegram'da xabar beramiz.",ok_tg:"Holat va to'lov Telegram'da",ok_wa:"WhatsApp'da yozish",fail_t:"Yuborib bo'lmadi",fail_p:"Internet yoki server javob bermadi. Buyurtmani WhatsApp orqali yuboring, matn tayyor.",ok_again:"Qayta yuborish",msg_no:"Buyurtma №",msg_phone:"Telefon",msg_how:"Qabul qilish",msg_pay:"To'lov",
+ addcart:"Buyurtmaga",tobox:"Qutiga solish",d_t:"Buyurtma",total:"Jami",empty:"Hali hech narsa tanlanmagan",f_name:"Ismingiz",f_date:"Qaysi kunga",f_addr:"Manzil (tuman, ko'cha, mo'ljal)",f_note:"Izoh: tabrik matni, istaklar",d_note:"Narx va yetkazish menejer tasdiqlagandan keyin aniqlanadi. To'lov faqat tasdiqdan keyin.",f_who:"Siz haqingizda",f_phone:"Telefon",f_how:"Qabul qilish",o_dlv:"Yetkazib berish",o_pick:"Olib ketish",f_pay:"To'lov usuli",o_card:"Karta orqali",o_click:"Click",o_payme:"Payme",o_cash:"Naqd",send_wa:"WhatsApp orqali yuborish",e_cart:"Avval konfet yoki quti tanlang",e_req:"Belgilangan maydonlarni to'ldiring",e_phone:"Telefon raqamini to'liq yozing",ok_t:"Rahmat!",ok_no:"Buyurtma raqami:",ok_p:"Buyurtma WhatsApp'da ochildi. Xabarni yuboring, menejer narx va yetkazishni tasdiqlaydi.",ok_new:"Yangi buyurtma",near:"Eng yaqin sana",boxes_n:"quti",e_date:"Eng yaqin sana:",e_date2:"Ertaroq kerak bo'lsa, WhatsApp'da yozing.",dlv_note:"Toshkent bo'ylab. Kuryer haqini mijoz o'zi to'laydi.",f_time:"Vaqti (ixtiyoriy)",sending:"Yuborilmoqda...",ok_api:"Buyurtma qabul qilindi. Holati va to'lov haqida Telegram'da xabar beramiz.",ok_tg:"Holat va to'lov Telegram'da",ok_wa:"WhatsApp'da yozish",fail_t:"Yuborib bo'lmadi",fail_p:"Internet yoki server javob bermadi. Buyurtmani WhatsApp orqali yuboring, matn tayyor.",ok_again:"Qayta yuborish",msg_no:"Buyurtma №",msg_phone:"Telefon",msg_how:"Qabul qilish",msg_pay:"To'lov",
  ask:"narxi so'rov bo'yicha",sum:"so'm",size:"O'lcham",mm:"mm",comp:"Tarkib",price:"Narx",added:"Buyurtmaga qo'shildi",boxadded:"Quti buyurtmaga qo'shildi",boxfull:"Quti to'ldi",boxempty:"Avval qutiga konfet soling",copied:"Matn nusxalandi — Telegram chatiga joylang",
  msg_hi:"Assalomu alaykum! Saytdan buyurtma (fatichoco.uz)",msg_name:"Ism",msg_date:"Sana",msg_addr:"Manzil",msg_note:"Izoh",box:"Quti",inbox:"ichida",pcs:"dona",in_cart:"Buyurtmada",checkout:"Rasmiylashtirish",candies:"Konfetlar",boxp:"quti narxi"},
 ru:{n1:"Ателье",n2:"Коллекция",n3:"Коробки",n4:"Собрать коробку",n5:"Корпоративным",n6:"Заказ",
@@ -630,10 +633,10 @@ ru:{n1:"Ателье",n2:"Коллекция",n3:"Коробки",n4:"Собра
  cal_h:"Ближайшие праздники: до какого дня заказать",l_note:"Срок считается со дня согласования дизайна и предоплаты. Точную дату подтверждаем до оплаты.",l_coop:"Сотрудничество и корпоративные заказы:",
  c_fmt:"Формат",l_ready:"Готовая коробка",l_own:"Ваш дизайн",l_by:"до",l_late:"срок прошёл, напишите",l_approx:"дата примерная",o_t:"Подарки для команды <i>и партнёров</i>",o1:"Подарки к Новому году, 8 марта и праздникам",o2:"Подбор из коллекции или отдельный набор",o3:"Один счёт и доставка к согласованной дате",
  c_comp:"Компания",c_name:"Имя и должность",c_qty:"Сколько подарков",c_date:"К какой дате",c_budget:"Бюджет на 1 подарок",corp_hi:"Здравствуйте! Корпоративный запрос с сайта:",
- w_k:"Заказ",w_t:"Как <i>заказать</i>",s1:"Выберите конфеты или коробку",s2:"В корзине укажите имя, телефон и дату и отправьте в WhatsApp",s3:"Менеджер подтвердит и пришлёт реквизиты",s4:"Доставим в выбранный день",
+ w_k:"Заказ",w_t:"Как <i>заказать</i>",s1:"Выберите конфеты или коробку",s2:"В корзине укажите имя, телефон и дату и отправьте в WhatsApp",s3:"Менеджер подтвердит и пришлёт реквизиты",s4:"Доставим по Ташкенту в выбранный день, курьеру клиент платит сам",
  q1:"Как оплатить?",a1:"Перевод на карту, Click, Payme или наличные. Оплата после подтверждения заказа менеджером.",q2:"Где цены?",a2:"Цена каждой конфеты указана в её карточке. Цену коробки назовём при заказе.",q3:"Состав и аллергены",a3:"Состав указан в карточке каждой конфеты. В шоколаде есть молоко, в части конфет орехи и катаифи (пшеница). Если есть аллергия, напишите в заказе.",q4:"Доставляете за пределы Ташкента?",a4:"Напишите в WhatsApp, подскажем возможности.",
  ig:"Смотреть Instagram",f_big:"Искусство, которое можно попробовать",f_c:"Контакты",f_n:"Разделы",city:"Ташкент, Узбекистан",f_hand:"Сделано вручную",
- addcart:"В заказ",tobox:"В коробку",d_t:"Заказ",total:"Итого",empty:"Пока ничего не выбрано",f_name:"Ваше имя",f_date:"К какому дню",f_addr:"Адрес (район, улица, ориентир)",f_note:"Комментарий: текст открытки, пожелания",d_note:"Цену и доставку подтвердит менеджер. Оплата только после подтверждения.",f_who:"О вас",f_phone:"Телефон",f_how:"Получение",o_dlv:"Доставка",o_pick:"Самовывоз",f_pay:"Способ оплаты",o_card:"Перевод на карту",o_click:"Click",o_payme:"Payme",o_cash:"Наличные",send_wa:"Отправить в WhatsApp",e_cart:"Сначала выберите конфеты или коробку",e_req:"Заполните поля со звёздочкой",e_phone:"Укажите телефон полностью",ok_t:"Спасибо!",ok_no:"Номер заказа:",ok_p:"Заказ открылся в WhatsApp. Отправьте сообщение, и менеджер подтвердит цену и доставку.",ok_new:"Новый заказ",f_time:"Время (необязательно)",sending:"Отправляем...",ok_api:"Заказ принят. Статус и оплату пришлём в Telegram.",ok_tg:"Статус и оплата в Telegram",ok_wa:"Написать в WhatsApp",fail_t:"Не удалось отправить",fail_p:"Интернет или сервер не ответил. Отправьте заказ через WhatsApp, текст уже готов.",ok_again:"Отправить ещё раз",msg_no:"Заказ №",msg_phone:"Телефон",msg_how:"Получение",msg_pay:"Оплата",
+ addcart:"В заказ",tobox:"В коробку",d_t:"Заказ",total:"Итого",empty:"Пока ничего не выбрано",f_name:"Ваше имя",f_date:"К какому дню",f_addr:"Адрес (район, улица, ориентир)",f_note:"Комментарий: текст открытки, пожелания",d_note:"Цену и доставку подтвердит менеджер. Оплата только после подтверждения.",f_who:"О вас",f_phone:"Телефон",f_how:"Получение",o_dlv:"Доставка",o_pick:"Самовывоз",f_pay:"Способ оплаты",o_card:"Перевод на карту",o_click:"Click",o_payme:"Payme",o_cash:"Наличные",send_wa:"Отправить в WhatsApp",e_cart:"Сначала выберите конфеты или коробку",e_req:"Заполните поля со звёздочкой",e_phone:"Укажите телефон полностью",ok_t:"Спасибо!",ok_no:"Номер заказа:",ok_p:"Заказ открылся в WhatsApp. Отправьте сообщение, и менеджер подтвердит цену и доставку.",ok_new:"Новый заказ",near:"Ближайшая дата",boxes_n:"кор.",e_date:"Ближайшая дата:",e_date2:"Если нужно раньше, напишите в WhatsApp.",dlv_note:"По Ташкенту. Курьеру клиент платит сам.",f_time:"Время (необязательно)",sending:"Отправляем...",ok_api:"Заказ принят. Статус и оплату пришлём в Telegram.",ok_tg:"Статус и оплата в Telegram",ok_wa:"Написать в WhatsApp",fail_t:"Не удалось отправить",fail_p:"Интернет или сервер не ответил. Отправьте заказ через WhatsApp, текст уже готов.",ok_again:"Отправить ещё раз",msg_no:"Заказ №",msg_phone:"Телефон",msg_how:"Получение",msg_pay:"Оплата",
  ask:"цена по запросу",sum:"сум",size:"Размер",mm:"мм",comp:"Состав",price:"Цена",added:"Добавлено в заказ",boxadded:"Коробка добавлена в заказ",boxfull:"Коробка заполнена",boxempty:"Сначала положите конфеты",copied:"Текст скопирован — вставьте в чат Telegram",
  msg_hi:"Здравствуйте! Заказ с сайта fatichoco.uz",msg_name:"Имя",msg_date:"Дата",msg_addr:"Адрес",msg_note:"Комментарий",box:"Коробка",inbox:"внутри",pcs:"шт",in_cart:"В заказе",checkout:"Оформить",candies:"Конфеты",boxp:"цена коробки"}};
 
@@ -689,7 +692,7 @@ function flyFrom(el,src){if(!el)return;const r=el.getBoundingClientRect(),t=$("#
  requestAnimationFrame(()=>{f.style.left=t.left+t.width/2-10+"px";f.style.top=t.top+t.height/2-10+"px";f.style.width="20px";f.style.height="20px";f.style.opacity=".3"});setTimeout(()=>f.remove(),850)}
 function lineName(c){if(c.type==="item")return pn(byId(c.id));const b=BOXES[c.box];return b[lang]}
 function linePrice(c){if(c.type==="item"){const p=byId(c.id).price;return p?p*c.q:null}const t=c.items.reduce((a,k)=>a+(byId(k).price||0),0);return t?t*c.q:null}
-function renderCart(){save();syncUI();
+function renderCart(){save();syncUI();updMin();
  const n=cart.reduce((a,c)=>a+c.q,0);$("#cartN").textContent=n;$("#cartN").classList.toggle("on",n>0);
  if(!cart.length){$("#dbody").innerHTML=`<p class="empty">${tx("empty")}</p>`;$("#dtot").textContent="";return}
  $("#dbody").innerHTML=cart.map((c,i)=>{const img=c.type==="item"?byId(c.id).img:(c.items[0]?byId(c.items[0]).img:"p140");const lp=linePrice(c);
@@ -729,6 +732,7 @@ function check(){$$("#dform .bad").forEach(e=>e.classList.remove("bad"));
  const need=["f_name","f_phone","f_date"];if(segV("f_dlv")!=="pick")need.push("f_addr");
  const miss=need.filter(id=>!val(id));miss.forEach(id=>$("#"+id).classList.add("bad"));
  if(miss.length){$("#"+miss[0]).focus();return tx("e_req")}
+ if(val("f_date")&&val("f_date")<iso(minDate())){$("#f_date").classList.add("bad");$("#f_date").focus();return `${tx("e_date")} ${dateLabel(minDate())}. ${tx("e_date2")}`}
  if(val("f_phone").replace(/\D/g,"").length<9){$("#f_phone").classList.add("bad");$("#f_phone").focus();return tx("e_phone")}
  return ""}
 function openUrl(u){const w=window.open(u,"_blank");if(!w)location.href=u}
@@ -755,8 +759,14 @@ async function send(ch){if(sending)return;const e=check();$("#ferr").textContent
 $("#okAgain").onclick=()=>go("wa",lastMsg);
 $("#okNew").onclick=()=>{cart.length=0;lastNo="";["f_note"].forEach(id=>$("#"+id).value="");$("#done").classList.remove("on");renderCart();closeCart()};
 $$(".seg").forEach(g=>g.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
- if(g.id==="f_dlv")$("#addrWrap").style.display=b.dataset.v==="pick"?"none":"";save()}));
-(()=>{const d=new Date();d.setDate(d.getDate()+1);$("#f_date").min=d.toISOString().slice(0,10)})();
+ if(g.id==="f_dlv"){$("#addrWrap").style.display=b.dataset.v==="pick"?"none":"";$("#dlvNote").style.display=b.dataset.v==="pick"?"none":""}save()}));
+function tashToday(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tashkent",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return new Date(p+"T00:00:00")}
+function boxCount(){let b=0,bon=0,fig=0;cart.forEach(c=>{if(c.type==="box")b+=c.q;else if(byId(c.id).cat==="bon")bon+=c.q;else fig+=c.q});return Math.max(1,b+Math.ceil(bon/16)+Math.ceil(fig/4))}
+function leadDays(){const n=boxCount();return n<=5?2:n<=15?7:14}
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function minDate(){const d=tashToday();d.setDate(d.getDate()+leadDays());return d}
+function dateLabel(d){const M=lang==="uz"?["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentyabr","oktyabr","noyabr","dekabr"]:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];return lang==="uz"?`${d.getDate()}-${M[d.getMonth()]}`:`${d.getDate()} ${M[d.getMonth()]}`}
+function updMin(){const d=minDate();$("#f_date").min=iso(d);$("#dhint").textContent=`${tx("near")}: ${dateLabel(d)} (${boxCount()} ${tx("boxes_n")})`}
 const KEY="fati_order_v1";
 function save(){try{localStorage.setItem(KEY,JSON.stringify({cart,f:Object.fromEntries(["f_name","f_phone","f_addr","f_date","f_time","f_note"].map(id=>[id,val(id)])),dlv:segV("f_dlv"),pay:segV("f_pay")}))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;
