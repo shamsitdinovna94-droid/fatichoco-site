@@ -165,13 +165,13 @@ nav a:hover::after{width:100%}
 
 /* boxes */
 .boxes{padding:130px 0}
-.bgrid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:22px;margin-top:50px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:22px;margin-top:50px}
 .bx{position:relative;overflow:hidden;background:#fff;cursor:pointer}
 .bx img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease),opacity .7s}
 .bx:hover img{transform:scale(1.05)}
 .bx .alt{position:absolute;inset:0;opacity:0}
 .bx:hover .alt{opacity:1}
-.bx .cap{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(0deg,rgba(255,255,255,.95),rgba(255,255,255,0));display:flex;justify-content:space-between;align-items:flex-end}
+.bx .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 26px;background:rgba(255,255,255,.93);display:flex;justify-content:space-between;align-items:flex-end}
 .bx .cap h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1}
 .bx .cap span{font-size:12px;color:var(--mut);letter-spacing:.1em}
 .bx.big{grid-row:span 2}
@@ -203,8 +203,9 @@ nav a:hover::after{width:100%}
 .pick{background:#f6f3ef;aspect-ratio:1;position:relative;overflow:hidden;transition:transform .3s var(--ease)}
 .pick:hover{transform:translateY(-3px)}
 .pick img{width:100%;height:100%;object-fit:cover}
-.pick span{position:absolute;left:0;right:0;bottom:0;background:rgba(15,61,54,.85);color:var(--iv);font-size:10px;padding:3px 4px;text-align:center;opacity:0;transition:.3s}
-.pick:hover span{opacity:1}
+.pick span{position:absolute;left:0;right:0;bottom:0;background:rgba(15,61,54,.85);color:var(--iv);font-size:10px;line-height:1.25;padding:3px 4px;text-align:center}
+.pick span i{font-style:normal;display:block;color:var(--gold)}
+.bsum{margin-top:8px;font-size:14px;color:#cfe0db}.bsum b{color:var(--gold);font-weight:600}
 .bactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .bactions .btn{padding:13px 20px}
 .hint{font-size:13px;color:#a9c4bd;margin:0 0 14px}
@@ -279,7 +280,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
 .q button{width:26px;height:26px;border:1px solid #cdbda4;border-radius:50%}
 .empty{color:var(--mut);padding:40px 0;text-align:center}
 .df{padding:18px 26px 24px;border-top:1px solid #e0d4c2;background:#fff}
-.df .tot{display:flex;justify-content:space-between;font-family:var(--serif);font-size:24px;margin-bottom:12px}
+.df .tot{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-family:var(--serif);font-size:24px;margin-bottom:12px}.df .tot #dtot{text-align:right;font-size:20px;line-height:1.2}
 .df input,.df textarea,.cform input,.cform textarea{width:100%;padding:12px 14px;border:1px solid #d8cab4;background:var(--iv);font:inherit;font-size:14px;margin-bottom:8px}
 .drawer{position:fixed}.dform{padding:6px 0 10px}.dform h4{font-family:var(--serif);font-weight:500;font-size:21px;margin:18px 0 10px;color:var(--bur)}
 .dform label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:10px}
@@ -300,8 +301,8 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
 .wa{background:#1fae5a;color:#fff}.wa:hover{background:#178a47}
 .tg{background:#2a9fd8;color:#fff}.tg:hover{background:#1f86b8}
 .note{font-size:11.5px;color:var(--mut);margin-top:10px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);z-index:95;background:var(--bur-dd);color:var(--gold);padding:14px 22px;font-size:14px;transition:transform .5s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);z-index:95;background:var(--bur-dd);color:var(--gold);padding:14px 22px;font-size:14px;visibility:hidden;transition:transform .5s var(--ease),visibility .5s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
 .cform{background:#fff;padding:30px;margin-top:10px}
 .fly{position:fixed;z-index:99;width:60px;height:60px;border-radius:50%;object-fit:cover;pointer-events:none;transition:all .8s cubic-bezier(.5,-.3,.7,1)}
 
@@ -387,8 +388,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
  <h2 class="h2 reveal d1" data-ih="b_t"></h2>
  <p class="lead reveal d2" style="margin-top:18px" data-i="b_p"></p>
  <div class="bgrid">
-  <div class="bx big reveal" data-box="b20"><img src="img/s161.jpg" alt="" loading="lazy"><div class="cap"><div><h3 data-i="bx20"></h3><span data-i="bx20s"></span></div></div></div>
-  <div class="bx sm reveal d1" data-box="b16"><img src="img/s157.jpg" alt="" loading="lazy"><img class="alt" src="img/s158.jpg" alt="" loading="lazy"><div class="cap"><div><h3 data-i="bx16"></h3><span data-i="bx16s"></span></div></div></div>
+  <div class="bx sm reveal" data-box="b16"><img src="img/s157.jpg" alt="" loading="lazy"><img class="alt" src="img/s158.jpg" alt="" loading="lazy"><div class="cap"><div><h3 data-i="bx16"></h3><span data-i="bx16s"></span></div></div></div>
   <div class="bx sm reveal d2" data-box="b4"><img src="img/s159.jpg" alt="" loading="lazy"><img class="alt" src="img/s160.jpg" alt="" loading="lazy"><div class="cap"><div><h3 data-i="bx4"></h3><span data-i="bx4s"></span></div></div></div>
  </div>
  <p class="bnote reveal" data-i="b_note"></p>
@@ -402,6 +402,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
    <div class="sizes" id="sizes"></div>
    <div class="tray"><div class="cells" id="cells"></div></div>
    <div class="binfo"><span data-i="m_fill"></span><b id="bcount">0 / 4</b></div>
+   <div class="bsum" id="bsum"></div>
   </div>
   <div class="reveal d1">
    <p class="hint" data-i="m_hint"></p>
@@ -538,7 +539,7 @@ const P=[
  {id:"keshyu",img:"p142",cat:"bon",uz:"Hilol",ru:"Хилол",price:25000},
  {id:"lab",img:"p128",cat:"art",uz:"Farhod va Shirin",ru:"Фархад и Ширин",d_uz:"Ikki kishi uchun konfet-lablar: pushti va ko'k.",d_ru:"Конфеты-«губы» для двоих: розовые и синие.",price:35000}
 ];
-const BOXES={b4:{n:4,cols:4,uz:"FATI qalamdoni · 4 dona",ru:"Пенал FATI · 4 шт"},b16:{n:16,cols:4,uz:"Quti · 16 dona",ru:"Коробка · 16 шт"},b20:{n:20,cols:5,uz:"Quti · 20 dona",ru:"Коробка · 20 шт"}};
+const BOXES={b4:{n:4,cols:4,uz:"FATI qalamdoni · 4 dona",ru:"Пенал FATI · 4 шт"},b16:{n:16,cols:4,uz:"Quti · 16 dona",ru:"Коробка · 16 шт"}};
 const T={
 uz:{n1:"Atelye",n2:"Kolleksiya",n3:"Qutilar",n4:"Qutini yig'ing",n5:"Korporativ",n6:"Buyurtma",
  h_k:"Chocolate atelier · Toshkent",h_1:"Ta'mga aylangan",h_2:"san'at",h_p:"Har bir konfet qo'lda quyiladi, to'ldiriladi va qo'lda bo'yaladi. Sovg'a uchun yaratilgan muallif shokoladi.",h_b1:"Kolleksiyani ko'rish",h_b2:"Qutini yig'ish",scroll:"Pastga",
@@ -547,17 +548,17 @@ uz:{n1:"Atelye",n2:"Kolleksiya",n3:"Qutilar",n4:"Qutini yig'ing",n5:"Korporativ"
  p1t:"Shakl",p1:"Figura va naqsh qo'lda chiziladi",p2t:"To'ldirma",p2:"Pista, karamel, mevalar, ganash",p3t:"Rasm",p3:"Qo'lda bo'yash va oltin kandurin",
  c_k:"Kolleksiya",c_t:"Kichik <i>san'at</i> asarlari",all:"Barchasi",art:"San'at figuralari",bon:"Konfetlar",ny:"Yangi yil",
  k_k:"Kesimda",k_t:"Ichida — <i>sir</i>",k1:"Karamel va yong'oq",k2:"Ikki qatlamli to'ldirma",k3:"Yupqa qobiq, yumshoq ichki qism",k4:"Oq shokoladdagi gul",k5:"Kofe stakancha",k6:"Qatlam-qatlam",
- b_k:"Sovg'a qutilari",b_t:"Ochilganda <i>hayratlantiradi</i>",b_p:"Konfetlar qo'lda yig'ilgan qutilarda: 4 donalik qalamdon, 16 va 20 donalik qutilar. Qopqoqdagi rasm — alohida sovg'a.",
- bx20:"20 dona",bx20s:"Tabriknoma bilan quti",bx16:"16 dona",bx16s:"Bog' rasmli qopqoq",bx4:"4 dona",bx4s:"FATI qalamdoni",b_note:"Hozircha 4, 16 va 20 donalik qutilar bor, yangi o'lchamlar tez orada. Quti narxi tarkibga bog'liq, menejer aytadi.",
+ b_k:"Sovg'a qutilari",b_t:"Ochilganda <i>hayratlantiradi</i>",b_p:"Konfetlar qo'lda yig'ilgan qutilarda: 16 donalik quti va 4 donalik qalamdon. Qopqoqdagi rasm — alohida sovg'a.",
+ bx20:"20 dona",bx20s:"Tabriknoma bilan quti",bx16:"16 dona",bx16s:"Bog' rasmli qopqoq",bx4:"4 dona",bx4s:"FATI qalamdoni",b_note:"Hozircha 16 donalik quti va 4 donalik qalamdon bor, yangi o'lchamlar tez orada. Quti narxini buyurtmada aytamiz.",
  m_k:"Interaktiv",m_t:"Qutini <i>o'zingiz</i> yig'ing",m_fill:"To'ldirildi",m_hint:"Konfetni bosing, u qutiga tushadi. Qutidagi konfetni bosib, olib tashlang.",m_add:"Buyurtmaga qo'shish",m_rand:"Shokoladchi tanlovi",m_clr:"Tozalash",
  o_k:"Korporativ mijozlarga",o_t:"Jamoa va hamkorlar uchun <i>sovg'alar</i>",o1:"Yangi yil, 8-mart va bayramlar uchun sovg'alar",o2:"Kolleksiyalardan tanlov yoki alohida to'plam",o3:"Bitta hisob-faktura va kelishilgan sanaga yetkazish",
  c_comp:"Kompaniya",c_name:"Ism va lavozim",c_qty:"Nechta sovg'a",c_date:"Qaysi sanaga",c_budget:"Bitta sovg'a uchun byudjet",corp_hi:"Assalomu alaykum! Saytdan korporativ so'rov:",
- w_k:"Buyurtma",w_t:"Qanday <i>buyurtma</i> beriladi",s1:"Konfet yoki qutini tanlang",s2:"WhatsApp tugmasini bosing — buyurtma matni tayyor",s3:"Menejer tasdiqlaydi va to'lov ma'lumotini yuboradi",s4:"Belgilangan kunda yetkazib beramiz",
- q1:"Qanday to'lash mumkin?",a1:"Naqd pul, Payme yoki Click. To'lov menejer buyurtmani tasdiqlagandan keyin.",q2:"Narxlar qayerda?",a2:"Har bir konfetning narxi kartochkasida ko'rsatilgan. Quti narxini buyurtmada aytamiz.",q3:"Tarkib va allergenlar",a3:"Har bir konfet kartochkasida tarkibi yozilgan. Shokoladda sut bor, ayrim konfetlarda yong'oq va kataifi (bug'doy). Allergiya bo'lsa, buyurtmada yozing.",q4:"Toshkentdan tashqariga yetkazasizmi?",a4:"WhatsApp orqali yozing, imkoniyatni aytamiz.",
+ w_k:"Buyurtma",w_t:"Qanday <i>buyurtma</i> beriladi",s1:"Konfet yoki qutini tanlang",s2:"Savatda ism, telefon va sanani yozing, WhatsApp'ga yuboring",s3:"Menejer tasdiqlaydi va to'lov ma'lumotini yuboradi",s4:"Belgilangan kunda yetkazib beramiz",
+ q1:"Qanday to'lash mumkin?",a1:"Kartaga o'tkazma, Click, Payme yoki naqd pul. To'lov menejer buyurtmani tasdiqlagandan keyin.",q2:"Narxlar qayerda?",a2:"Har bir konfetning narxi kartochkasida ko'rsatilgan. Quti narxini buyurtmada aytamiz.",q3:"Tarkib va allergenlar",a3:"Har bir konfet kartochkasida tarkibi yozilgan. Shokoladda sut bor, ayrim konfetlarda yong'oq va kataifi (bug'doy). Allergiya bo'lsa, buyurtmada yozing.",q4:"Toshkentdan tashqariga yetkazasizmi?",a4:"WhatsApp orqali yozing, imkoniyatni aytamiz.",
  ig:"Instagram'da kuzatish",f_big:"Ta'mga aylangan san'at",f_c:"Aloqa",f_n:"Bo'limlar",city:"Toshkent, O'zbekiston",f_hand:"Qo'lda yaratilgan",
  addcart:"Buyurtmaga",tobox:"Qutiga solish",d_t:"Buyurtma",total:"Jami",empty:"Hali hech narsa tanlanmagan",f_name:"Ismingiz",f_date:"Qaysi kunga",f_addr:"Manzil (tuman, ko'cha, mo'ljal)",f_note:"Izoh: tabrik matni, istaklar",d_note:"Narx va yetkazish menejer tasdiqlagandan keyin aniqlanadi. To'lov faqat tasdiqdan keyin.",f_who:"Siz haqingizda",f_phone:"Telefon",f_how:"Qabul qilish",o_dlv:"Yetkazib berish",o_pick:"Olib ketish",f_pay:"To'lov usuli",o_card:"Karta orqali",o_click:"Click",o_payme:"Payme",o_cash:"Naqd",send_wa:"WhatsApp orqali yuborish",e_cart:"Avval konfet yoki quti tanlang",e_req:"Belgilangan maydonlarni to'ldiring",e_phone:"Telefon raqamini to'liq yozing",ok_t:"Rahmat!",ok_no:"Buyurtma raqami:",ok_p:"Buyurtma WhatsApp'da ochildi. Xabarni yuboring, menejer narx va yetkazishni tasdiqlaydi.",ok_new:"Yangi buyurtma",ok_again:"Qayta yuborish",msg_no:"Buyurtma №",msg_phone:"Telefon",msg_how:"Qabul qilish",msg_pay:"To'lov",
  ask:"narxi so'rov bo'yicha",sum:"so'm",size:"O'lcham",mm:"mm",comp:"Tarkib",price:"Narx",added:"Buyurtmaga qo'shildi",boxadded:"Quti buyurtmaga qo'shildi",boxfull:"Quti to'ldi",boxempty:"Avval qutiga konfet soling",copied:"Matn nusxalandi — Telegram chatiga joylang",
- msg_hi:"Assalomu alaykum! Saytdan buyurtma (fatichoco.uz)",msg_name:"Ism",msg_date:"Sana",msg_addr:"Manzil",msg_note:"Izoh",box:"Quti",inbox:"ichida",pcs:"dona"},
+ msg_hi:"Assalomu alaykum! Saytdan buyurtma (fatichoco.uz)",msg_name:"Ism",msg_date:"Sana",msg_addr:"Manzil",msg_note:"Izoh",box:"Quti",inbox:"ichida",pcs:"dona",candies:"Konfetlar",boxp:"quti narxi"},
 ru:{n1:"Ателье",n2:"Коллекция",n3:"Коробки",n4:"Собрать коробку",n5:"Корпоративным",n6:"Заказ",
  h_k:"Chocolate atelier · Ташкент",h_1:"Искусство,",h_2:"которое можно попробовать",h_p:"Каждую конфету отливают, наполняют и расписывают вручную. Авторский шоколад, созданный для подарка.",h_b1:"Смотреть коллекцию",h_b2:"Собрать коробку",scroll:"Вниз",
  marq:["Ручная отливка","Ручная роспись","Шоколад Callebaut","Золотой кандурин","Ташкент"],
@@ -565,17 +566,17 @@ ru:{n1:"Ателье",n2:"Коллекция",n3:"Коробки",n4:"Собра
  p1t:"Форма",p1:"Фигура и узор рисуются вручную",p2t:"Начинка",p2:"Фисташка, карамель, фрукты, ганаш",p3t:"Роспись",p3:"Ручная роспись и золотой кандурин",
  c_k:"Коллекция",c_t:"Маленькие <i>произведения</i> искусства",all:"Все",art:"Арт-фигуры",bon:"Конфеты",ny:"Новый год",
  k_k:"В разрезе",k_t:"Внутри — <i>секрет</i>",k1:"Карамель и грецкий орех",k2:"Двухслойная начинка",k3:"Тонкая оболочка, нежная середина",k4:"Цветок из белого шоколада",k5:"Кофейный стаканчик",k6:"Слой за слоем",
- b_k:"Подарочные коробки",b_t:"Удивляет, <i>когда открывают</i>",b_p:"Конфеты собраны вручную в коробки: пенал на 4, коробки на 16 и 20. Рисунок на крышке — отдельный подарок.",
- bx20:"20 конфет",bx20s:"Коробка с открыткой",bx16:"16 конфет",bx16s:"Крышка с садом",bx4:"4 конфеты",bx4s:"Пенал FATI",b_note:"Сейчас есть коробки на 4, 16 и 20 конфет, новые размеры скоро. Цена коробки зависит от состава, её назовёт менеджер.",
+ b_k:"Подарочные коробки",b_t:"Удивляет, <i>когда открывают</i>",b_p:"Конфеты собраны вручную: коробка на 16 и пенал на 4. Рисунок на крышке — отдельный подарок.",
+ bx20:"20 конфет",bx20s:"Коробка с открыткой",bx16:"16 конфет",bx16s:"Крышка с садом",bx4:"4 конфеты",bx4s:"Пенал FATI",b_note:"Сейчас есть коробка на 16 конфет и пенал на 4, новые размеры скоро. Цену коробки назовём при заказе.",
  m_k:"Интерактив",m_t:"Соберите коробку <i>сами</i>",m_fill:"Заполнено",m_hint:"Нажмите на конфету, и она ляжет в коробку. Нажмите на конфету в коробке, чтобы убрать.",m_add:"Добавить в заказ",m_rand:"Выбор шоколатье",m_clr:"Очистить",
  o_k:"Корпоративным клиентам",o_t:"Подарки для команды <i>и партнёров</i>",o1:"Подарки к Новому году, 8 марта и праздникам",o2:"Подбор из коллекции или отдельный набор",o3:"Один счёт и доставка к согласованной дате",
  c_comp:"Компания",c_name:"Имя и должность",c_qty:"Сколько подарков",c_date:"К какой дате",c_budget:"Бюджет на 1 подарок",corp_hi:"Здравствуйте! Корпоративный запрос с сайта:",
- w_k:"Заказ",w_t:"Как <i>заказать</i>",s1:"Выберите конфеты или коробку",s2:"Нажмите WhatsApp — текст заказа готов",s3:"Менеджер подтвердит и пришлёт реквизиты",s4:"Доставим в выбранный день",
- q1:"Как оплатить?",a1:"Наличные, Payme или Click. Оплата после подтверждения заказа менеджером.",q2:"Где цены?",a2:"Цена каждой конфеты указана в её карточке. Цену коробки назовём при заказе.",q3:"Состав и аллергены",a3:"Состав указан в карточке каждой конфеты. В шоколаде есть молоко, в части конфет орехи и катаифи (пшеница). Если есть аллергия, напишите в заказе.",q4:"Доставляете за пределы Ташкента?",a4:"Напишите в WhatsApp, подскажем возможности.",
+ w_k:"Заказ",w_t:"Как <i>заказать</i>",s1:"Выберите конфеты или коробку",s2:"В корзине укажите имя, телефон и дату и отправьте в WhatsApp",s3:"Менеджер подтвердит и пришлёт реквизиты",s4:"Доставим в выбранный день",
+ q1:"Как оплатить?",a1:"Перевод на карту, Click, Payme или наличные. Оплата после подтверждения заказа менеджером.",q2:"Где цены?",a2:"Цена каждой конфеты указана в её карточке. Цену коробки назовём при заказе.",q3:"Состав и аллергены",a3:"Состав указан в карточке каждой конфеты. В шоколаде есть молоко, в части конфет орехи и катаифи (пшеница). Если есть аллергия, напишите в заказе.",q4:"Доставляете за пределы Ташкента?",a4:"Напишите в WhatsApp, подскажем возможности.",
  ig:"Смотреть Instagram",f_big:"Искусство, которое можно попробовать",f_c:"Контакты",f_n:"Разделы",city:"Ташкент, Узбекистан",f_hand:"Сделано вручную",
  addcart:"В заказ",tobox:"В коробку",d_t:"Заказ",total:"Итого",empty:"Пока ничего не выбрано",f_name:"Ваше имя",f_date:"К какому дню",f_addr:"Адрес (район, улица, ориентир)",f_note:"Комментарий: текст открытки, пожелания",d_note:"Цену и доставку подтвердит менеджер. Оплата только после подтверждения.",f_who:"О вас",f_phone:"Телефон",f_how:"Получение",o_dlv:"Доставка",o_pick:"Самовывоз",f_pay:"Способ оплаты",o_card:"Перевод на карту",o_click:"Click",o_payme:"Payme",o_cash:"Наличные",send_wa:"Отправить в WhatsApp",e_cart:"Сначала выберите конфеты или коробку",e_req:"Заполните поля со звёздочкой",e_phone:"Укажите телефон полностью",ok_t:"Спасибо!",ok_no:"Номер заказа:",ok_p:"Заказ открылся в WhatsApp. Отправьте сообщение, и менеджер подтвердит цену и доставку.",ok_new:"Новый заказ",ok_again:"Отправить ещё раз",msg_no:"Заказ №",msg_phone:"Телефон",msg_how:"Получение",msg_pay:"Оплата",
  ask:"цена по запросу",sum:"сум",size:"Размер",mm:"мм",comp:"Состав",price:"Цена",added:"Добавлено в заказ",boxadded:"Коробка добавлена в заказ",boxfull:"Коробка заполнена",boxempty:"Сначала положите конфеты",copied:"Текст скопирован — вставьте в чат Telegram",
- msg_hi:"Здравствуйте! Заказ с сайта fatichoco.uz",msg_name:"Имя",msg_date:"Дата",msg_addr:"Адрес",msg_note:"Комментарий",box:"Коробка",inbox:"внутри",pcs:"шт"}};
+ msg_hi:"Здравствуйте! Заказ с сайта fatichoco.uz",msg_name:"Имя",msg_date:"Дата",msg_addr:"Адрес",msg_note:"Комментарий",box:"Коробка",inbox:"внутри",pcs:"шт",candies:"Конфеты",boxp:"цена коробки"}};
 
 let lang="uz",filter="all";const cart=[];let curBox="b16",slots=[];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -626,16 +627,16 @@ function flyFrom(el,src){if(!el)return;const r=el.getBoundingClientRect(),t=$("#
  f.style.left=r.left+r.width/2-30+"px";f.style.top=r.top+r.height/2-30+"px";document.body.appendChild(f);
  requestAnimationFrame(()=>{f.style.left=t.left+t.width/2-10+"px";f.style.top=t.top+t.height/2-10+"px";f.style.width="20px";f.style.height="20px";f.style.opacity=".3"});setTimeout(()=>f.remove(),850)}
 function lineName(c){if(c.type==="item")return pn(byId(c.id));const b=BOXES[c.box];return b[lang]}
-function linePrice(c){if(c.type==="item"){const p=byId(c.id).price;return p?p*c.q:null}return null}
+function linePrice(c){if(c.type==="item"){const p=byId(c.id).price;return p?p*c.q:null}const t=c.items.reduce((a,k)=>a+(byId(k).price||0),0);return t?t*c.q:null}
 function renderCart(){save();
  const n=cart.reduce((a,c)=>a+c.q,0);$("#cartN").textContent=n;$("#cartN").classList.toggle("on",n>0);
  if(!cart.length){$("#dbody").innerHTML=`<p class="empty">${tx("empty")}</p>`;$("#dtot").textContent="";return}
  $("#dbody").innerHTML=cart.map((c,i)=>{const img=c.type==="item"?byId(c.id).img:(c.items[0]?byId(c.items[0]).img:"p140");const lp=linePrice(c);
-  const sub=c.type==="box"?c.items.map(x=>pn(byId(x))).join(", "):(lp?fmt(lp)+" "+tx("sum"):tx("ask"));
+  const sub=c.type==="box"?c.items.map(x=>pn(byId(x))).join(", ")+(lp?` · ${tx("candies")}: ${fmt(lp)} ${tx("sum")} + ${tx("boxp")}`:""):(lp?fmt(lp)+" "+tx("sum"):tx("ask"));
   return `<div class="li"><img src="img/${img}.jpg" alt=""><div><div class="n">${lineName(c)}</div><div class="s">${sub}</div></div><div class="q"><button data-m="${i}">−</button><span>${c.q}</span><button data-p="${i}">+</button></div></div>`}).join("");
  $$("[data-m]").forEach(b=>b.onclick=()=>{const c=cart[b.dataset.m];c.q--;if(c.q<1)cart.splice(b.dataset.m,1);renderCart()});
  $$("[data-p]").forEach(b=>b.onclick=()=>{cart[b.dataset.p].q++;renderCart()});
- let tot=0,unk=false;cart.forEach(c=>{const p=linePrice(c);if(p)tot+=p;else unk=true});
+ let tot=0,unk=false;cart.forEach(c=>{const p=linePrice(c);if(p)tot+=p;if(!p||c.type==="box")unk=true});
  $("#dtot").textContent=(tot?fmt(tot)+" "+tx("sum"):"")+(unk?(tot?" + ":"")+tx("ask"):"");
 }
 const openCart=()=>{$("#drawer").classList.add("open");$("#shade").classList.add("open")};
@@ -647,7 +648,7 @@ function orderNo(){const d=new Date(),z=n=>String(n).padStart(2,"0");return "F"+
 let lastNo="",lastMsg="";
 function msg(no){const m=[tx("msg_hi"),`${tx("msg_no")} ${no}`,""];
  cart.forEach(c=>{if(c.type==="item"){const lp=linePrice(c);m.push(`• ${lineName(c)} × ${c.q}`+(lp?` = ${fmt(lp)} ${tx("sum")}`:` (${tx("ask")})`))}
-  else{const cnt={};c.items.forEach(x=>cnt[x]=(cnt[x]||0)+1);m.push(`• ${lineName(c)} × ${c.q} — ${tx("inbox")}: `+Object.entries(cnt).map(([k,n])=>`${pn(byId(k))}${n>1?" ×"+n:""}`).join(", "))}});
+  else{const cnt={};c.items.forEach(x=>cnt[x]=(cnt[x]||0)+1);m.push(`• ${lineName(c)} × ${c.q} — ${tx("inbox")}: `+Object.entries(cnt).map(([k,n])=>`${pn(byId(k))}${n>1?" ×"+n:""}`).join(", ")+(linePrice(c)?` (${tx("candies")}: ${fmt(linePrice(c))} ${tx("sum")} + ${tx("boxp")})`:""))}});
  const tot=$("#dtot").textContent;if(tot)m.push(`${tx("total")}: ${tot}`);m.push("");
  const dlv=segV("f_dlv");
  m.push(`${tx("msg_name")}: ${val("f_name")}`,`${tx("msg_phone")}: ${val("f_phone")}`,`${tx("msg_how")}: ${tx(dlv==="pick"?"o_pick":"o_dlv")}`);
@@ -690,8 +691,8 @@ function renderBuilder(){
  const B=BOXES[curBox];$("#cells").style.gridTemplateColumns=`repeat(${B.cols},1fr)`;
  $("#cells").innerHTML=Array.from({length:B.n},(_,i)=>`<div class="cell ${slots[i]?"f":""}" data-s="${i}">${slots[i]?`<img src="img/${byId(slots[i]).img}.jpg" alt="">`:""}</div>`).join("");
  $$(".cell").forEach(c=>c.onclick=()=>{const i=+c.dataset.s;if(slots[i]){slots.splice(i,1);renderBuilder()}});
- $("#bcount").textContent=`${slots.filter(Boolean).length} / ${B.n}`;
- $("#picker").innerHTML=BON.map(p=>`<button class="pick" data-k="${p.id}" title="${pn(p)}"><img src="img/${p.img}.jpg" alt="${pn(p)}" loading="lazy"><span>${pn(p)}</span></button>`).join("");
+ $("#bcount").textContent=`${slots.filter(Boolean).length} / ${B.n}`;{const t=slots.filter(Boolean).reduce((a,k)=>a+(byId(k).price||0),0);$("#bsum").innerHTML=t?`${tx("candies")}: <b>${fmt(t)} ${tx("sum")}</b> + ${tx("boxp")}`:""}
+ $("#picker").innerHTML=BON.map(p=>`<button class="pick" data-k="${p.id}" title="${pn(p)}"><img src="img/${p.img}.jpg" alt="${pn(p)}" loading="lazy"><span>${pn(p)}<i>${p.price?fmt(p.price):tx("ask")}</i></span></button>`).join("");
  $$(".pick").forEach(b=>b.onclick=()=>toSlot(b.dataset.k));
 }
 function toSlot(id){const B=BOXES[curBox];if(slots.length>=B.n){toast(tx("boxfull"));return}slots.push(id);renderBuilder()}
