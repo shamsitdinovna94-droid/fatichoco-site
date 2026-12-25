@@ -750,7 +750,7 @@ function showDone(mode,res){const ok=mode!=="fail";$("#done .dmark").textContent
  const tg=$("#okTg");if(mode==="api"&&res&&res.tg){tg.href=res.tg;tg.textContent=tx("ok_tg");tg.style.display=""}else tg.style.display="none";
  $("#okAgain").textContent=tx(mode==="wa"?"ok_again":"ok_wa");$("#okAgain").className="btn "+(mode==="fail"?"wa":"btn-line");
  const pv=segV("f_pay"),pb=$("#payBox");
- if(ok&&(pv==="payme"||pv==="click")){const nm=pv==="payme"?"Payme":"Click";$("#pbT").textContent=`${tx("pay_t")} ${nm}`;
+ if(mode==="api"&&res&&res.total&&(pv==="payme"||pv==="click")){const nm=pv==="payme"?"Payme":"Click";$("#pbT").textContent=`${tx("pay_t")} ${nm}`;
   $("#pbP").innerHTML=`${tx("pay_p")} <b>${lastNo}</b>`;const amt=res&&res.total?res.total:0;$("#pbSumW").style.display=amt?"":"none";$("#pbSum").textContent=fmt(amt)+" "+tx("sum");
   $("#pbCopy").onclick=()=>{const t=String(amt);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(tx("copied"))).catch(()=>prompt("",t))};$("#pbBtn").href=CONTACT[pv];$("#pbBtn").textContent=`${tx("pay_open")} ${nm}`;$("#pbQr").src=`img/qr_${pv}.png`;
   const u=$("#pbUssd");if(pv==="click"){const sm=res&&res.total?res.total:"";u.href="tel:"+encodeURIComponent(CONTACT.clickUssd+(sm||"")+"#");u.textContent=`USSD: ${CONTACT.clickUssd}${sm||tx("pay_sum")}#`;u.style.display=""}else u.style.display="none";
