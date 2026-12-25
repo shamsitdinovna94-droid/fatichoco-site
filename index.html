@@ -746,7 +746,7 @@ function showDone(mode,res){const ok=mode!=="fail";$("#done .dmark").textContent
  const tg=$("#okTg");if(mode==="api"&&res&&res.tg){tg.href=res.tg;tg.textContent=tx("ok_tg");tg.style.display=""}else tg.style.display="none";
  $("#okAgain").textContent=tx(mode==="wa"?"ok_again":"ok_wa");$("#okAgain").className="btn "+(mode==="fail"?"wa":"btn-line");
  $("#done").classList.add("on")}
-function payload(){const nm=id=>byId(id).ru;return {v:1,no:lastNo,lang,name:val("f_name"),phone:val("f_phone"),dlv:segV("f_dlv"),addr:segV("f_dlv")==="pick"?"":val("f_addr"),date:val("f_date"),time:val("f_time"),pay:segV("f_pay"),note:val("f_note"),hp:$("#f_hp").value,
+function payload(){const nm=id=>byId(id).ru;return {v:1,no:lastNo,src:orderSrc(),lang,name:val("f_name"),phone:val("f_phone"),dlv:segV("f_dlv"),addr:segV("f_dlv")==="pick"?"":val("f_addr"),date:val("f_date"),time:val("f_time"),pay:segV("f_pay"),note:val("f_note"),hp:$("#f_hp").value,
  cart:cart.map(c=>c.type==="item"?{type:"item",ru:nm(c.id),q:c.q}:{type:"box",box:c.box,items:c.items.map(nm),q:c.q})}}
 async function send(ch){if(sending)return;const e=check();$("#ferr").textContent=e;if(e)return;
  if(!lastNo)lastNo=orderNo();lastMsg=msg(lastNo);save();
@@ -768,6 +768,14 @@ function minDate(){const d=tashToday();d.setDate(d.getDate()+leadDays());return 
 function dateLabel(d){const M=lang==="uz"?["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentyabr","oktyabr","noyabr","dekabr"]:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];return lang==="uz"?`${d.getDate()}-${M[d.getMonth()]}`:`${d.getDate()} ${M[d.getMonth()]}`}
 function updMin(){const d=minDate();$("#f_date").min=iso(d);$("#dhint").textContent=`${tx("near")}: ${dateLabel(d)} (${boxCount()} ${tx("boxes_n")})`}
 const KEY="fati_order_v1";
+/* откуда пришёл клиент: fatichoco.uz/?ig, ?dm, ?tg, ?wa; с «-ru» сайт сразу открывается на русском. Помним 30 дней */
+const SRC_KEY="fati_src";
+function orderSrc(){try{const s=JSON.parse(localStorage.getItem(SRC_KEY)||"null");return s&&Date.now()-s.t<30*864e5?s.k:""}catch(e){return pageSrc}}
+let pageSrc="";
+function readSrc(){const m=/^\?(ig|dm|tg|wa)(-ru)?(?=[&=]|$)/.exec(location.search);if(!m)return;
+ pageSrc=m[1];if(m[2])lang="ru";
+ try{localStorage.setItem(SRC_KEY,JSON.stringify({k:m[1],t:Date.now()}));if(m[2])localStorage.setItem("fati_lang","ru")}catch(e){}
+ history.replaceState(null,"",location.pathname+location.hash)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({cart,f:Object.fromEntries(["f_name","f_phone","f_addr","f_date","f_time","f_note"].map(id=>[id,val(id)])),dlv:segV("f_dlv"),pay:segV("f_pay")}))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;
  (d.cart||[]).forEach(c=>{if(c.type==="item"?byId(c.id):(BOXES[c.box]&&c.items.every(byId)))cart.push(c)});
@@ -830,6 +838,7 @@ const cur=$("#cur");if(matchMedia("(hover:hover)").matches){addEventListener("mo
  document.addEventListener("mouseover",e=>cur.classList.toggle("big",!!e.target.closest(".pc,.bx,.hscroll figure,.igrid a")))}
 
 try{const l=localStorage.getItem("fati_lang");if(l&&T[l])lang=l}catch(e){}
+readSrc();
 load();i18n();observe();onScroll();
 addEventListener("load",()=>{setTimeout(()=>{$("#loader").classList.add("done");$(".hero").classList.add("go")},900)});
 setTimeout(()=>{$("#loader").classList.add("done");$(".hero").classList.add("go")},3500);
