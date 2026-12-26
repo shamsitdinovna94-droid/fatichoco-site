@@ -562,7 +562,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
 
 <script>
 /* ============ НАСТРОЙКИ ============ */
-const CONTACT={whatsapp:"",email:"fatichocouz@gmail.com",payme:"https://transfer.paycom.uz/6a26aa89155c8e168e2b36a9",click:"https://indoor.click.uz/pay?id=0105391&t=0",clickUssd:"*880*0105391*",telegram:"fati_sotuv_bot",orderApi:"https://script.google.com/macros/s/AKfycbzJAlF2kmyBcGYBsYmuSn7zRqdn_Ep_BnHGDJwBpEFKpiwTDagfIZMnoRxAvQZY_sBOXQ/exec"}; // orderApi: адрес приёма заказов (Apps Script), пусто = только WhatsApp; // telegram: username без @, пусто = кнопка скрыта
+const CONTACT={paymeM:"6a26aa89155c8e168e2b36a9",whatsapp:"",email:"fatichocouz@gmail.com",payme:"https://transfer.paycom.uz/6a26aa89155c8e168e2b36a9",click:"https://indoor.click.uz/pay?id=0105391&t=0",clickUssd:"*880*0105391*",telegram:"fati_sotuv_bot",orderApi:"https://script.google.com/macros/s/AKfycbzJAlF2kmyBcGYBsYmuSn7zRqdn_Ep_BnHGDJwBpEFKpiwTDagfIZMnoRxAvQZY_sBOXQ/exec"}; // orderApi: адрес приёма заказов (Apps Script), пусто = только WhatsApp; // telegram: username без @, пусто = кнопка скрыта
 /* Продукты: фото со съёмки 18.12. price:null = «цена по запросу». Составы из техкарт (каталог v2). */
 const P=[
  {id:"echki",img:"p154",cat:"art",uz:"Oltin Echki",ru:"Золотая козочка",sz:"≈ 70 × 78",d_uz:"Callebaut sutli shokoladi. Ichida kataifi va pista. Oltin kandurin bilan bezatilgan.",d_ru:"Молочный шоколад Callebaut. Внутри катаифи и фисташка. Золотой кандурин.",price:100000},
@@ -754,7 +754,7 @@ function showDone(mode,res){const ok=mode!=="fail";$("#done .dmark").textContent
  const pv=segV("f_pay"),pb=$("#payBox");
  if(mode==="api"&&res&&res.total&&(pv==="payme"||pv==="click")){const nm=pv==="payme"?"Payme":"Click";$("#pbT").textContent=`${tx("pay_t")} ${nm}`;
   $("#pbP").innerHTML=`${tx("pay_p")} <b>${lastNo}</b>`;const amt=res&&res.total?res.total:0;$("#pbSumW").style.display=amt?"":"none";$("#pbSum").textContent=fmt(amt)+" "+tx("sum");
-  $("#pbCopy").onclick=()=>{const t=String(amt);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(tx("copied"))).catch(()=>prompt("",t))};$("#pbBtn").href=CONTACT[pv];$("#pbBtn").textContent=`${tx("pay_open")} ${nm}`;$("#pbQr").src=`img/qr_${pv}.png`;
+  $("#pbCopy").onclick=()=>{const t=String(amt);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(tx("copied"))).catch(()=>prompt("",t))};$("#pbBtn").href=pv==="payme"&&res&&res.total?"https://checkout.paycom.uz/"+btoa(`m=${CONTACT.paymeM};a=${Math.round(res.total)*100};l=${lang==="uz"?"uz":"ru"}`):CONTACT[pv];$("#pbBtn").textContent=`${tx("pay_open")} ${nm}`;$("#pbQr").src=`img/qr_${pv}.png`;
   const u=$("#pbUssd");if(pv==="click"){const sm=res&&res.total?res.total:"";u.href="tel:"+encodeURIComponent(CONTACT.clickUssd+(sm||"")+"#");u.textContent=`USSD: ${CONTACT.clickUssd}${sm||tx("pay_sum")}#`;u.style.display=""}else u.style.display="none";
   pb.style.display=""}else pb.style.display="none";
  $("#done").classList.add("on");$("#done").scrollTop=0}
