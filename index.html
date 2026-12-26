@@ -310,7 +310,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
 .ferr{color:#b3261e;font-size:13px;min-height:0;margin-bottom:6px}.ferr:empty{display:none}
 .done{position:absolute;inset:0;background:var(--iv);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;gap:10px}
 .done{overflow-y:auto;justify-content:flex-start;padding-top:56px}.done.on{display:flex}
-.paybox{width:100%;max-width:330px;border:1px solid var(--gold);border-radius:14px;padding:16px;margin:6px 0;display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff}.paybox h4{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--bur);margin:0}.paybox p{margin:0;font-size:13px}.paybox .btn{width:100%;justify-content:center;text-align:center}.paybox img{border-radius:8px}.pbsum{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:10px;border-radius:10px;background:var(--iv)}.pbsum em{font-style:normal;font-size:13px;color:var(--ink);letter-spacing:.06em}.pbsum span{font-size:12px;color:var(--mut)}.pbsum b{font-size:26px;color:var(--bur);letter-spacing:.02em}.pbsum .btn{padding:8px 16px;font-size:11px;width:auto;color:var(--bur);border-color:var(--bur)}
+.paybox{width:100%;max-width:330px;border:1px solid var(--gold);border-radius:14px;padding:16px;margin:6px 0;display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff}.paybox h4{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--bur);margin:0}.paybox p{margin:0;font-size:13px}.paybox .btn{width:100%;justify-content:center;text-align:center}.paybox img{border-radius:8px}.pbsum{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:10px;border-radius:10px;background:var(--iv)}#pbCard{font-size:20px;white-space:nowrap;letter-spacing:.01em}.pbsum em{font-style:normal;font-size:13px;color:var(--ink);letter-spacing:.06em}.pbsum span{font-size:12px;color:var(--mut)}.pbsum b{font-size:26px;color:var(--bur);letter-spacing:.02em}.pbsum .btn{padding:8px 16px;font-size:11px;width:auto;color:var(--bur);border-color:var(--bur)}
 .paybox .pbs{font-size:12px;color:var(--mut)}.done h3{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--bur)}.done p{color:var(--mut);max-width:320px}.done b{color:var(--ink);letter-spacing:.06em}
 .dmark{width:64px;height:64px;border-radius:50%;background:var(--bur);color:var(--gold);display:grid;place-items:center;font-size:30px}
 .fab{position:fixed;right:18px;bottom:18px;z-index:80;width:56px;height:56px;border-radius:50%;background:#2a9fd8;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
@@ -782,7 +782,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 function minDate(){const d=tashToday();d.setDate(d.getDate()+leadDays());return d}
 function dateLabel(d){const M=lang==="uz"?["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentyabr","oktyabr","noyabr","dekabr"]:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];return lang==="uz"?`${d.getDate()}-${M[d.getMonth()]}`:`${d.getDate()} ${M[d.getMonth()]}`}
 function updMin(){const d=minDate();$("#f_date").min=iso(d);$("#dhint").textContent=`${tx("near")}: ${dateLabel(d)} (${boxCount()} ${tx("boxes_n")})`}
-const KEY="fati_order_v1";
+const KEY="fati_order_v1";let payTouched=false,savedPay="";
 /* откуда пришёл клиент: fatichoco.uz/?ig, ?dm, ?tg, ?wa; с «-ru» сайт сразу открывается на русском. Помним 30 дней */
 const SRC_KEY="fati_src";
 function orderSrc(){try{const s=JSON.parse(localStorage.getItem(SRC_KEY)||"null");return s&&Date.now()-s.t<30*864e5?s.k:""}catch(e){return pageSrc}}
@@ -791,16 +791,16 @@ function readSrc(){const m=/^\?(ig|dm|tg|wa)(-ru)?(?=[&=]|$)/.exec(location.sear
  pageSrc=m[1];if(m[2])lang="ru";
  try{localStorage.setItem(SRC_KEY,JSON.stringify({k:m[1],t:Date.now()}));if(m[2])localStorage.setItem("fati_lang","ru")}catch(e){}
  history.replaceState(null,"",location.pathname+location.hash)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({cart,f:Object.fromEntries(["f_name","f_phone","f_addr","f_date","f_time","f_note"].map(id=>[id,val(id)])),dlv:segV("f_dlv"),pay:segV("f_pay")}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({cart,f:Object.fromEntries(["f_name","f_phone","f_addr","f_date","f_time","f_note"].map(id=>[id,val(id)])),dlv:segV("f_dlv"),pay:segV("f_pay"),payU:payTouched}))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;
  (d.cart||[]).forEach(c=>{if(c.type==="item"?byId(c.id):(BOXES[c.box]&&c.items.every(byId)))cart.push(c)});
  Object.entries(d.f||{}).forEach(([k,v])=>{if($("#"+k))$("#"+k).value=v});
- [["f_dlv",d.dlv],["f_pay",d.pay==="card"?"payme":d.pay]].forEach(([g,v])=>{const b=$(`#${g} [data-v="${v}"]`);if(b)b.click()})}catch(e){}}
+ if(d.payU){payTouched=true;savedPay=d.pay}[["f_dlv",d.dlv],["f_pay",d.payU?(d.pay==="card"?"payme":d.pay):""]].forEach(([g,v])=>{const b=$(`#${g} [data-v="${v}"]`);if(b)b.click()})}catch(e){}}
 $("#dform").addEventListener("input",ev=>{ev.target.classList.remove("bad");$("#ferr").textContent="";save()});
 $("#fab").href="https://t.me/"+CONTACT.telegram;
-let payTouched=false;$("#f_pay").addEventListener("click",()=>payTouched=true);
+$("#f_pay").addEventListener("click",ev=>{if(ev.isTrusted){payTouched=true;save()}});
 if(CONTACT.orderApi)fetch(CONTACT.orderApi+"?cfg=1",{redirect:"follow"}).then(r=>r.json()).then(j=>{if(!j||!j.card)return;const b=$('#f_pay [data-v="card"]');b.hidden=false;$("#f_pay").classList.add("hascard");
- if(!payTouched&&segV("f_pay")!=="cash"){$$("#f_pay button").forEach(x=>x.classList.toggle("on",x===b));$("#payHint").style.display="";save()}}).catch(()=>{});
+ if(!payTouched||savedPay==="card"){$$("#f_pay button").forEach(x=>x.classList.toggle("on",x===b));$("#payHint").style.display="";save()}}).catch(()=>{});
 const HOL=[{d:"2027-03-08",uz:"8-mart",ru:"8 Марта"},{d:"2027-03-09",uz:"Ramazon hayiti",ru:"Рамазан хайит",a:1},{d:"2027-03-21",uz:"Navro'z",ru:"Навруз"},{d:"2027-05-16",uz:"Qurbon hayiti",ru:"Курбан хайит",a:1},{d:"2027-10-01",uz:"O'qituvchilar kuni",ru:"День учителя"},{d:"2027-12-31",uz:"Yangi yil",ru:"Новый год"}];
 function renderCal(){const now=new Date();now.setHours(0,0,0,0);const M=lang==="uz"?["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentyabr","oktyabr","noyabr","dekabr"]:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
  const df=d=>lang==="uz"?`${d.getDate()}-${M[d.getMonth()]}`:`${d.getDate()} ${M[d.getMonth()]}`;
