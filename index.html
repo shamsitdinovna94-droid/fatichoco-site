@@ -347,7 +347,29 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
 .cur.big{width:74px;height:74px;background:rgba(214,190,138,.25)}
 @media(hover:none){.cur{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 .ln span{transform:none}}
+/* магазин в окне Telegram (?app=1): только каталог, коробка и корзина */
+.tabs{display:none}
+.app #loader,.app .hero,.app .marq,.app .atelier,.app .cut,.app .boxes,.app .corp,.app .how,.app .insta,.app footer,.app .fab,.app .cur,.app .burger,.app .mnav,.app #pbQr,.app #pbUssd{display:none!important}
+.app header{position:sticky;background:var(--bur-dd);padding:10px 0}.app .lang{margin-left:auto}
+.app .reveal{opacity:1;transform:none;transition:none}
+.app .coll{padding:18px 0 40px}.app .coll .head{margin-bottom:16px}.app .coll .h2,.app .builder .h2{font-size:30px}
+.app .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.app .chips::-webkit-scrollbar{display:none}.app .chips button{flex:none;min-height:44px}
+.app .builder{padding:26px 0 40px}.app:not(.tab-box) .builder,.app.tab-box .coll{display:none}
+.app body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.app body.hasbar{padding-bottom:calc(146px + env(safe-area-inset-bottom))}
+.app .mbar{bottom:calc(72px + env(safe-area-inset-bottom))}.app .toast{bottom:calc(84px + env(safe-area-inset-bottom))}.app body.hasbar .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+.app .tabs{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--iv);border-top:1px solid #d3c4ad;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{min-height:60px;font-size:12px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}
+.tabs svg{width:22px;height:22px}.tabs button.on{color:var(--bur);font-weight:600}.tabs button.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:2px;background:var(--bur)}
+/* точка доставки на карте */
+.geo{display:flex;gap:8px;margin:8px 0 4px}.geo button{min-height:46px;border:1px solid var(--gold-d);color:var(--bur);font-size:14px;font-weight:600;padding:0 14px}
+.geo #geoBtn{flex:1}.geo.set #geoBtn{background:var(--em,#0F3D36);border-color:var(--em,#0F3D36);color:var(--iv)}.geo:not(.set) #geoDel{display:none}
+.gmap{position:fixed;inset:0;z-index:110;background:var(--iv);display:none;flex-direction:column}.gmap.open{display:flex}
+.gmap .gh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--bur-dd);color:var(--iv);font-size:15px}.gmap .gh button{font-size:28px;color:var(--gold);width:44px;height:44px}
+.gmap .gw{position:relative;flex:1;min-height:0}.gmap #gm{position:absolute;inset:0;z-index:1;background:#e9e4da}
+.gmap .pin{position:absolute;left:50%;top:50%;width:40px;height:52px;transform:translate(-50%,-100%);z-index:2;pointer-events:none;color:var(--bur);filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.gmap .gf{display:grid;gap:8px;padding:12px 16px calc(14px + env(safe-area-inset-bottom))}.gmap .gf .btn{width:100%;justify-content:center;text-align:center}.gmap .gf .btn-line{color:var(--bur);border-color:var(--gold-d)}
 </style>
+<script>if(/[?&]app=1(&|$)/.test(location.search))document.documentElement.classList.add("app")</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="emb" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="46.0,0.0 39.8,23.0 23.0,39.8 0.0,46.0 -23.0,39.8 -39.8,23.0 -46.0,0.0 -39.8,-23.0 -23.0,-39.8 -0.0,-46.0 23.0,-39.8 39.8,-23.0"/><path transform="rotate(0)" d="M0 -6 C 9 -16, 9 -30, 0 -40 C -9 -30, -9 -16, 0 -6 Z"/><path transform="rotate(45)" d="M0 -6 C 9 -16, 9 -30, 0 -40 C -9 -30, -9 -16, 0 -6 Z"/><path transform="rotate(90)" d="M0 -6 C 9 -16, 9 -30, 0 -40 C -9 -30, -9 -16, 0 -6 Z"/><path transform="rotate(135)" d="M0 -6 C 9 -16, 9 -30, 0 -40 C -9 -30, -9 -16, 0 -6 Z"/><path transform="rotate(180)" d="M0 -6 C 9 -16, 9 -30, 0 -40 C -9 -30, -9 -16, 0 -6 Z"/><path transform="rotate(225)" d="M0 -6 C 9 -16, 9 -30, 0 -40 C -9 -30, -9 -16, 0 -6 Z"/><path transform="rotate(270)" d="M0 -6 C 9 -16, 9 -30, 0 -40 C -9 -30, -9 -16, 0 -6 Z"/><path transform="rotate(315)" d="M0 -6 C 9 -16, 9 -30, 0 -40 C -9 -30, -9 -16, 0 -6 Z"/><circle r="4"/></g></symbol></svg>
@@ -539,6 +561,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
    <div class="seg" id="f_dlv"><button type="button" data-v="dlv" class="on" data-i="o_dlv"></button><button type="button" data-v="pick" data-i="o_pick"></button></div>
    <p class="dhint" id="dlvNote" data-i="dlv_note"></p>
    <label id="addrWrap"><span data-i="f_addr"></span> *<input id="f_addr" autocomplete="street-address"></label>
+   <div class="geo" id="geo"><button type="button" id="geoBtn"></button><button type="button" id="geoDel" aria-label="delete">×</button></div>
    <div class="row2"><label><span data-i="f_date"></span> *<input id="f_date" type="date"></label><label><span data-i="f_time"></span><input id="f_time" type="time"></label></div>
    <p class="dhint" id="dhint"></p>
    <input id="f_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -557,6 +580,10 @@ footer .bot{display:flex;justify-content:space-between;padding-top:26px;font-siz
  <div class="done" id="done"><div class="dmark">✓</div><h3 data-i="ok_t"></h3><p><span data-i="ok_no"></span> <b id="okNo"></b></p><p id="okSum"></p><p id="okP"></p><div class="paybox" id="payBox" style="display:none"><h4 id="pbT"></h4><p id="pbP"></p><div class="pbsum" id="pbCardW" style="display:none"><span data-i="card_to"></span><b id="pbCard"></b><em id="pbOwner"></em><button type="button" class="btn btn-line" id="pbCopyCard" data-i="card_copy"></button></div><div class="pbsum" id="pbSumW"><span data-i="pay_amt"></span><b id="pbSum"></b><button type="button" class="btn btn-line" id="pbCopy" data-i="pay_copy"></button></div><a class="btn btn-gold" id="pbBtn" target="_blank" rel="noopener"></a><img id="pbQr" alt="QR" width="150" height="150"><p class="pbs" data-i="pay_qr"></p><a class="pbs" id="pbUssd"></a></div><a class="btn btn-gold" id="okTg" target="_blank" rel="noopener" style="display:none"></a><button class="btn btn-line" id="okAgain" data-i="ok_again" style="margin-top:8px"></button><button class="btn btn-dark" id="okNew" data-i="ok_new" style="margin-top:8px"></button></div>
 </aside>
 <a class="fab" id="fab" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2 1.7 11.7c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg></a>
+<nav class="tabs" id="tabs"><button data-t="cat" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg><span data-i="t_cat"></span></button><button data-t="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9h16v11H4zM3 5h18v4H3zM12 5v15"/></svg><span data-i="t_box"></span></button><button data-t="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-i="t_cart"></span></button></nav>
+<div class="gmap" id="gmap"><div class="gh"><span data-i="g_t"></span><button type="button" id="gx" aria-label="close">×</button></div>
+ <div class="gw"><div id="gm"></div><svg class="pin" viewBox="0 0 40 52"><path fill="currentColor" d="M20 0C9 0 0 9 0 20c0 14 20 32 20 32s20-18 20-32C40 9 31 0 20 0z"/><circle cx="20" cy="20" r="7" fill="#D6BE8A"/></svg></div>
+ <div class="gf"><button type="button" class="btn btn-line" id="gMe" data-i="g_me"></button><button type="button" class="btn btn-dark" id="gOk" data-i="g_ok"></button></div></div>
 <div class="mbar" id="mbar" role="button" tabindex="0"><div class="th" id="mbTh"></div><div class="tx"><b id="mbTot"></b><span id="mbList"></span></div><button class="go" id="mbGo" data-i="checkout"></button></div>
 <div class="toast" id="toast"></div>
 
@@ -620,7 +647,7 @@ uz:{n1:"Atelye",n2:"Kolleksiya",n3:"Qutilar",n4:"Qutini yig'ing",n5:"Korporativ"
  ig:"Instagram'da kuzatish",f_big:"Ta'mga aylangan san'at",f_c:"Aloqa",f_n:"Bo'limlar",city:"Toshkent, O'zbekiston",f_hand:"Qo'lda yaratilgan",
  addcart:"Buyurtmaga",tobox:"Qutiga solish",d_t:"Buyurtma",total:"Jami",empty:"Hali hech narsa tanlanmagan",f_name:"Ismingiz",f_date:"Qaysi kunga",f_addr:"Manzil (tuman, ko'cha, mo'ljal)",f_note:"Izoh: tabrik matni, istaklar",d_note:"Narx va yetkazish menejer tasdiqlagandan keyin aniqlanadi. To'lov faqat tasdiqdan keyin.",f_who:"Siz haqingizda",f_phone:"Telefon",f_how:"Qabul qilish",o_dlv:"Yetkazib berish",o_pick:"Olib ketish",f_pay:"To'lov usuli",o_card:"Karta orqali",o_click:"Click",o_payme:"Payme",o_cash:"Naqd",send_wa:"Buyurtma berish",e_cart:"Avval konfet yoki quti tanlang",e_req:"Belgilangan maydonlarni to'ldiring",e_phone:"Telefon raqamini to'liq yozing",ok_t:"Rahmat!",ok_no:"Buyurtma raqami:",ok_p:"Telegram'da FATI boti ochildi. Matn nusxalandi: uni yuboring, narx va yetkazishni tasdiqlaymiz.",ok_new:"Yangi buyurtma",card_to:"O'tkazma uchun karta raqami:",card_copy:"Karta raqamini nusxalash",pay_hint:"Buyurtmani yuborgach, qayerga va qancha to'lashni ko'rsatamiz.",pay_t:"To'lov:",pay_p:"Menejer buyurtmani tasdiqlagach to'lang. Buyurtma raqami:",pay_amt:"Aynan shu summani kiriting, to'lovingizni shu bo'yicha taniymiz:",pay_copy:"Summani nusxalash",copied:"Nusxalandi",pay_open:"Ochish:",pay_qr:"Boshqa telefondan to'lash uchun QR-kodni skanerlang",pay_sum:"summa",near:"Eng yaqin sana",boxes_n:"quti",e_date:"Eng yaqin sana:",e_date2:"Ertaroq kerak bo'lsa, Telegram'da FATI botiga yozing.",dlv_note:"Toshkent bo'ylab. Kuryer haqini mijoz o'zi to'laydi.",f_time:"Vaqti (ixtiyoriy)",sending:"Yuborilmoqda...",ok_api:"Buyurtma qabul qilindi. Holati va to'lov haqida Telegram'da xabar beramiz.",ok_tg:"Holat va to'lov Telegram'da",ok_wa:"Telegram'da yozish",fail_t:"Yuborib bo'lmadi",fail_p:"Internet yoki server javob bermadi. Buyurtmani Telegram'dagi FATI botiga yuboring, matn tayyor.",ok_again:"Qayta yuborish",msg_no:"Buyurtma №",msg_phone:"Telefon",msg_how:"Qabul qilish",msg_pay:"To'lov",
  ask:"narxi so'rov bo'yicha",sum:"so'm",size:"O'lcham",mm:"mm",comp:"Tarkib",price:"Narx",added:"Buyurtmaga qo'shildi",boxadded:"Quti buyurtmaga qo'shildi",boxfull:"Quti to'ldi",boxempty:"Avval qutiga konfet soling",copied:"Matn nusxalandi — Telegram chatiga joylang",
- msg_hi:"Assalomu alaykum! Saytdan buyurtma (fatichoco.uz)",msg_name:"Ism",msg_date:"Sana",msg_addr:"Manzil",msg_note:"Izoh",box:"Quti",inbox:"ichida",pcs:"dona",in_cart:"Buyurtmada",checkout:"Rasmiylashtirish",candies:"Konfetlar",boxp:"quti"},
+ msg_hi:"Assalomu alaykum! Saytdan buyurtma (fatichoco.uz)",msg_name:"Ism",msg_date:"Sana",msg_addr:"Manzil",msg_note:"Izoh",box:"Quti",inbox:"ichida",pcs:"dona",t_cat:"Katalog",t_box:"Quti yig'ish",t_cart:"Savat",ok_chat:"Chatga qaytish",ok_bound:"Buyurtma qabul qilindi. Chatga yozdik: holat va to'lov o'sha yerda bo'ladi.",g_btn:"📍 Xaritada belgilash",g_set:"✓ Nuqta belgilandi · o'zgartirish",g_t:"Xaritani suring: belgi yetkazish joyida tursin",g_me:"📍 Mening joylashuvim",g_ok:"Shu yerga yetkazing",g_no:"Joylashuvni aniqlab bo'lmadi. Xaritani qo'lda suring.",g_fail:"Xarita ochilmadi. Manzilni yozing.",msg_geo:"Xaritada",in_cart:"Buyurtmada",checkout:"Rasmiylashtirish",candies:"Konfetlar",boxp:"quti"},
 ru:{n1:"Ателье",n2:"Коллекция",n3:"Коробки",n4:"Собрать коробку",n5:"Корпоративным",n6:"Заказ",
  h_k:"Chocolate atelier · Ташкент",h_1:"Искусство,",h_2:"которое можно попробовать",h_p:"Каждую конфету отливают, наполняют и расписывают вручную. Авторский шоколад, созданный для подарка.",h_b1:"Смотреть коллекцию",h_b2:"Собрать коробку",scroll:"Вниз",
  marq:["Ручная отливка","Ручная роспись","Шоколад Callebaut","Золотой кандурин","Ташкент"],
@@ -643,7 +670,7 @@ ru:{n1:"Ателье",n2:"Коллекция",n3:"Коробки",n4:"Собра
  ig:"Смотреть Instagram",f_big:"Искусство, которое можно попробовать",f_c:"Контакты",f_n:"Разделы",city:"Ташкент, Узбекистан",f_hand:"Сделано вручную",
  addcart:"В заказ",tobox:"В коробку",d_t:"Заказ",total:"Итого",empty:"Пока ничего не выбрано",f_name:"Ваше имя",f_date:"К какому дню",f_addr:"Адрес (район, улица, ориентир)",f_note:"Комментарий: текст открытки, пожелания",d_note:"Цену и доставку подтвердит менеджер. Оплата только после подтверждения.",f_who:"О вас",f_phone:"Телефон",f_how:"Получение",o_dlv:"Доставка",o_pick:"Самовывоз",f_pay:"Способ оплаты",o_card:"Перевод на карту",o_click:"Click",o_payme:"Payme",o_cash:"Наличные",send_wa:"Оформить заказ",e_cart:"Сначала выберите конфеты или коробку",e_req:"Заполните поля со звёздочкой",e_phone:"Укажите телефон полностью",ok_t:"Спасибо!",ok_no:"Номер заказа:",ok_p:"Открылся бот FATI в Telegram. Текст скопирован: отправьте его, и мы подтвердим цену и доставку.",ok_new:"Новый заказ",card_to:"Номер карты для перевода:",card_copy:"Скопировать номер карты",pay_hint:"После отправки заказа покажем, куда и какую точно сумму оплатить.",pay_t:"Оплата",pay_p:"Оплатите после того, как менеджер подтвердит заказ. Номер заказа:",pay_amt:"Введите точно эту сумму, по ней мы узнаем ваш платёж:",pay_copy:"Скопировать сумму",copied:"Скопировано",pay_open:"Открыть",pay_qr:"Или отсканируйте QR-код с другого телефона",pay_sum:"сумма",near:"Ближайшая дата",boxes_n:"кор.",e_date:"Ближайшая дата:",e_date2:"Если нужно раньше, напишите боту FATI в Telegram.",dlv_note:"По Ташкенту. Курьеру клиент платит сам.",f_time:"Время (необязательно)",sending:"Отправляем...",ok_api:"Заказ принят. Статус и оплату пришлём в Telegram.",ok_tg:"Статус и оплата в Telegram",ok_wa:"Написать в Telegram",fail_t:"Не удалось отправить",fail_p:"Интернет или сервер не ответил. Отправьте заказ боту FATI в Telegram, текст уже готов.",ok_again:"Отправить ещё раз",msg_no:"Заказ №",msg_phone:"Телефон",msg_how:"Получение",msg_pay:"Оплата",
  ask:"цена по запросу",sum:"сум",size:"Размер",mm:"мм",comp:"Состав",price:"Цена",added:"Добавлено в заказ",boxadded:"Коробка добавлена в заказ",boxfull:"Коробка заполнена",boxempty:"Сначала положите конфеты",copied:"Текст скопирован — вставьте в чат Telegram",
- msg_hi:"Здравствуйте! Заказ с сайта fatichoco.uz",msg_name:"Имя",msg_date:"Дата",msg_addr:"Адрес",msg_note:"Комментарий",box:"Коробка",inbox:"внутри",pcs:"шт",in_cart:"В заказе",checkout:"Оформить",candies:"Конфеты",boxp:"коробка"}};
+ msg_hi:"Здравствуйте! Заказ с сайта fatichoco.uz",msg_name:"Имя",msg_date:"Дата",msg_addr:"Адрес",msg_note:"Комментарий",box:"Коробка",inbox:"внутри",pcs:"шт",t_cat:"Каталог",t_box:"Собрать коробку",t_cart:"Корзина",ok_chat:"Вернуться в чат",ok_bound:"Заказ принят. Мы написали вам в чат: статус и оплата будут там.",g_btn:"📍 Указать на карте",g_set:"✓ Точка отмечена · изменить",g_t:"Двигайте карту: метка должна стоять там, куда везти",g_me:"📍 Где я сейчас",g_ok:"Доставить сюда",g_no:"Не удалось определить место. Передвиньте карту вручную.",g_fail:"Карта не открылась. Напишите адрес.",msg_geo:"На карте",in_cart:"В заказе",checkout:"Оформить",candies:"Конфеты",boxp:"коробка"}};
 
 let lang="uz",filter="all";const cart=[];let curBox="b16",slots=[];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -660,7 +687,7 @@ function i18n(){
  $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
  const m=tx("marq").map(w=>`<span>${w}</span><span>✦</span>`).join("");$("#marq").innerHTML=m+m+m+m;
  $$(".tgonly").forEach(b=>b.style.display=CONTACT.telegram?"":"none");
- renderChips();renderGrid();renderBuilder();renderCart();renderCal();
+ renderChips();renderGrid();renderBuilder();renderCart();renderCal();geoUI();
 }
 function renderChips(){$("#chips").innerHTML=["all","art","bon","ny"].map(c=>`<button class="${c===filter?"on":""}" data-c="${c}">${tx(c)}</button>`).join("");
  $$("#chips button").forEach(b=>b.onclick=()=>{filter=b.dataset.c;renderChips();applyFilter()})}
@@ -687,7 +714,7 @@ function openModal(id){const p=byId(id);mId=id;
 const closeModal=()=>$("#modal").classList.remove("open");
 $("#mclose").onclick=closeModal;$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
 $("#madd").onclick=()=>{addItem(mId,$("#madd"));closeModal()};
-$("#mbox").onclick=()=>{toSlot(mId);closeModal();location.hash="";document.getElementById("builder").scrollIntoView({behavior:"smooth"})};
+$("#mbox").onclick=()=>{toSlot(mId);closeModal();if(APP){appTab("box");return}location.hash="";document.getElementById("builder").scrollIntoView({behavior:"smooth"})};
 
 /* cart */
 function addItem(id,from){const it=cart.find(c=>c.type==="item"&&c.id===id);if(it)it.q++;else cart.push({type:"item",id,q:1});
@@ -730,7 +757,7 @@ function msg(no){const m=[tx("msg_hi"),`${tx("msg_no")} ${no}`,""];
  const tot=$("#dtot").textContent;if(tot)m.push(`${tx("total")}: ${tot}`);m.push("");
  const dlv=segV("f_dlv");
  m.push(`${tx("msg_name")}: ${val("f_name")}`,`${tx("msg_phone")}: ${val("f_phone")}`,`${tx("msg_how")}: ${tx(dlv==="pick"?"o_pick":"o_dlv")}`);
- if(dlv!=="pick")m.push(`${tx("msg_addr")}: ${val("f_addr")}`);
+ if(dlv!=="pick"){m.push(`${tx("msg_addr")}: ${val("f_addr")}`);if(geo)m.push(`${tx("msg_geo")}: ${geoLink()}`)}
  m.push(`${tx("msg_date")}: ${val("f_date").split("-").reverse().join(".")}${val("f_time")?" "+val("f_time"):""}`,`${tx("msg_pay")}: ${tx("o_"+segV("f_pay"))}`);
  if(val("f_note"))m.push(`${tx("msg_note")}: ${val("f_note")}`);return m.join("\n")}
 function check(){$$("#dform .bad").forEach(e=>e.classList.remove("bad"));
@@ -741,7 +768,7 @@ function check(){$$("#dform .bad").forEach(e=>e.classList.remove("bad"));
  if(val("f_date")&&val("f_date")<iso(minDate())){$("#f_date").classList.add("bad");$("#f_date").focus();return `${tx("e_date")} ${dateLabel(minDate())}. ${tx("e_date2")}`}
  if(val("f_phone").replace(/\D/g,"").length<9){$("#f_phone").classList.add("bad");$("#f_phone").focus();return tx("e_phone")}
  return ""}
-function openUrl(u){const w=window.open(u,"_blank");if(!w)location.href=u}
+function openUrl(u){const tw=APP&&TG();if(tw){/^https:\/\/t\.me\//.test(u)?tw.openTelegramLink(u):tw.openLink(u);return}const w=window.open(u,"_blank");if(!w)location.href=u}
 function go(ch,t){if(ch==="wa"&&CONTACT.whatsapp){openUrl("https://wa.me/"+CONTACT.whatsapp+"?text="+encodeURIComponent(t));return}
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(tx("copied"))).catch(()=>{});openUrl("https://t.me/"+CONTACT.telegram)}
 let sending=false;
@@ -749,7 +776,8 @@ function showDone(mode,res){const ok=mode!=="fail";$("#done .dmark").textContent
  $("#done h3").textContent=tx(ok?"ok_t":"fail_t");$("#okNo").textContent=lastNo;
  $("#okSum").textContent=res&&res.total?`${tx("total")}: ${fmt(res.total)} ${tx("sum")}`:"";
  $("#okP").textContent=tx(mode==="api"?"ok_api":mode==="fail"?"fail_p":"ok_p");
- const tg=$("#okTg");if(mode==="api"&&res&&res.tg){tg.href=res.tg;tg.textContent=tx("ok_tg");tg.style.display=""}else tg.style.display="none";
+ const tg=$("#okTg");if(mode==="api"&&res&&res.tg){tg.href=res.tg;tg.textContent=tx(res.bound?"ok_chat":"ok_tg");tg.style.display="";tg.onclick=res.bound&&TG()?e=>{e.preventDefault();e.stopPropagation();TG().close()}:null}else tg.style.display="none";
+ if(res&&res.bound)$("#okP").textContent=tx("ok_bound");
  $("#okAgain").textContent=tx(mode==="wa"?"ok_again":"ok_wa");$("#okAgain").className="btn "+(mode==="fail"?"tg":"btn-line");
  const pv=segV("f_pay"),pb=$("#payBox");
  const isCard=pv==="card"&&res&&res.card;
@@ -761,7 +789,7 @@ function showDone(mode,res){const ok=mode!=="fail";$("#done .dmark").textContent
   const u=$("#pbUssd");if(pv==="click"){const sm=res&&res.total?res.total:"";u.href="tel:"+encodeURIComponent(CONTACT.clickUssd+(sm||"")+"#");u.textContent=`USSD: ${CONTACT.clickUssd}${sm||tx("pay_sum")}#`;u.style.display=""}else u.style.display="none";
   pb.style.display=""}else pb.style.display="none";
  $("#done").classList.add("on");$("#done").scrollTop=0}
-function payload(){const nm=id=>byId(id).ru;return {v:1,no:lastNo,src:orderSrc(),lang,name:val("f_name"),phone:val("f_phone"),dlv:segV("f_dlv"),addr:segV("f_dlv")==="pick"?"":val("f_addr"),date:val("f_date"),time:val("f_time"),pay:segV("f_pay"),note:val("f_note"),hp:$("#f_hp").value,
+function payload(){const nm=id=>byId(id).ru;return {v:1,no:lastNo,src:orderSrc(),lang,name:val("f_name"),phone:val("f_phone"),dlv:segV("f_dlv"),addr:segV("f_dlv")==="pick"?"":val("f_addr"),date:val("f_date"),time:val("f_time"),pay:segV("f_pay"),note:val("f_note"),hp:$("#f_hp").value,...(geo&&segV("f_dlv")!=="pick"?{geo}:{}),...(tgChat?{tgc:tgChat}:{}),
  cart:cart.map(c=>c.type==="item"?{type:"item",ru:nm(c.id),q:c.q}:{type:"box",box:c.box,items:c.items.map(nm),q:c.q})}}
 async function send(ch){if(sending)return;const e=check();$("#ferr").textContent=e;if(e)return;
  if(!lastNo)lastNo=orderNo();lastMsg=msg(lastNo);save();
@@ -774,7 +802,7 @@ async function send(ch){if(sending)return;const e=check();$("#ferr").textContent
 $("#okAgain").onclick=()=>go("tg",lastMsg);
 $("#okNew").onclick=()=>{cart.length=0;lastNo="";["f_note"].forEach(id=>$("#"+id).value="");$("#done").classList.remove("on");renderCart();closeCart()};
 $$(".seg").forEach(g=>g.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
- if(g.id==="f_pay")$("#payHint").style.display=b.dataset.v==="cash"?"none":"";if(g.id==="f_dlv"){$("#addrWrap").style.display=b.dataset.v==="pick"?"none":"";$("#dlvNote").style.display=b.dataset.v==="pick"?"none":""}save()}));
+ if(g.id==="f_pay")$("#payHint").style.display=b.dataset.v==="cash"?"none":"";if(g.id==="f_dlv"){$("#addrWrap").style.display=$("#geo").style.display=b.dataset.v==="pick"?"none":"";$("#dlvNote").style.display=b.dataset.v==="pick"?"none":""}save()}));
 function tashToday(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tashkent",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return new Date(p+"T00:00:00")}
 function boxCount(){let b=0,bon=0,fig=0;cart.forEach(c=>{if(c.type==="box")b+=c.q;else if(byId(c.id).cat==="bon")bon+=c.q;else fig+=c.q});return Math.max(1,b+Math.ceil(bon/16)+Math.ceil(fig/4))}
 function leadDays(){const n=boxCount();return n<=5?2:n<=15?7:14}
@@ -787,13 +815,45 @@ const KEY="fati_order_v1";let payTouched=false,savedPay="";
 const SRC_KEY="fati_src";
 function orderSrc(){try{const s=JSON.parse(localStorage.getItem(SRC_KEY)||"null");return s&&Date.now()-s.t<30*864e5?s.k:""}catch(e){return pageSrc}}
 let pageSrc="";
+/* окно Telegram: подпись чата из ссылки бота, по ней заказ сам привязывается к чату */
+const APP=document.documentElement.classList.contains("app"),Q=new URLSearchParams(location.search);const tgChat=APP?Q.get("c")||"":"";
+const TG=()=>window.Telegram&&window.Telegram.WebApp;
+function appTab(t){if(t==="cart"){openCart();return}closeCart();closeModal();document.documentElement.classList.toggle("tab-box",t==="box");$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));scrollTo(0,0)}
+function appBack(){const w=TG();if(!w||!w.BackButton)return;["drawer","modal","gmap"].some(id=>$("#"+id).classList.contains("open"))?w.BackButton.show():w.BackButton.hide()}
+function appInit(){if(!APP)return;
+ if(T[Q.get("l")])lang=Q.get("l");
+ $$("#tabs button").forEach(b=>b.onclick=()=>appTab(b.dataset.t));
+ ["drawer","modal","gmap"].forEach(id=>new MutationObserver(appBack).observe($("#"+id),{attributes:true,attributeFilter:["class"]}));
+ /* ссылки на Telegram и оплату открываем средствами Telegram, иначе в окне они не работают */
+ document.addEventListener("click",e=>{const a=e.target.closest("a[href]"),w=TG();if(!a||!w||!/^https:/.test(a.href))return;e.preventDefault();/^https:\/\/t\.me\//.test(a.href)?w.openTelegramLink(a.href):w.openLink(a.href)});
+ const sc=document.createElement("script");sc.src="https://telegram.org/js/telegram-web-app.js";sc.onload=()=>{const w=TG();if(!w)return;w.ready();w.expand();try{w.setHeaderColor("#22050A");w.disableVerticalSwipes&&w.disableVerticalSwipes()}catch(e){}
+  w.BackButton.onClick(()=>{if($("#gmap").classList.contains("open"))$("#gx").click();else if($("#modal").classList.contains("open"))closeModal();else closeCart()});appBack()};document.head.appendChild(sc);
+ if(Q.get("open")==="cart")setTimeout(openCart,0)}
+
+/* точка доставки: метка стоит в центре, клиент двигает карту. Карта OpenStreetMap, грузится только по нажатию */
+let geo=null,gmapO=null;const TASH=[41.3111,69.2797];
+const geoLink=()=>`https://maps.google.com/?q=${geo.lat},${geo.lng}`;
+function geoUI(){$("#geo").classList.toggle("set",!!geo);$("#geoBtn").textContent=tx(geo?"g_set":"g_btn")}
+function loadLeaflet(){return window.L?Promise.resolve():new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="vendor/leaflet/leaflet.css";document.head.appendChild(c);const j=document.createElement("script");j.src="vendor/leaflet/leaflet.js";j.onload=ok;j.onerror=()=>{j.remove();no()};document.head.appendChild(j)})}
+async function openMap(){try{await loadLeaflet()}catch(e){toast(tx("g_fail"));return}
+ $("#gmap").classList.add("open");
+ if(!gmapO){gmapO=L.map("gm",{zoomControl:false}).setView(TASH,12);L.control.zoom({position:"topright"}).addTo(gmapO);gmapO.attributionControl.setPrefix(false);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(gmapO)}
+ gmapO.invalidateSize();if(geo)gmapO.setView([geo.lat,geo.lng],17,{animate:false})}
+const closeMap=()=>$("#gmap").classList.remove("open");
+function locate(){const go=p=>gmapO.setView([p.lat,p.lng],17),bad=()=>toast(tx("g_no"));
+ const nav=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>go({lat:p.coords.latitude,lng:p.coords.longitude}),bad,{enableHighAccuracy:true,timeout:10000}):bad();
+ const w=TG(),lm=w&&w.isVersionAtLeast&&w.isVersionAtLeast("8.0")&&w.LocationManager;if(!lm){nav();return}
+ const ask=()=>lm.isLocationAvailable?lm.getLocation(d=>d?go({lat:d.latitude,lng:d.longitude}):bad()):nav();lm.isInited?ask():lm.init(ask)}
+$("#geoBtn").onclick=openMap;$("#geoDel").onclick=()=>{geo=null;geoUI();save()};$("#gx").onclick=closeMap;$("#gMe").onclick=locate;
+$("#gOk").onclick=()=>{const c=gmapO.getCenter().wrap();geo={lat:+c.lat.toFixed(6),lng:+c.lng.toFixed(6)};geoUI();save();closeMap()};
 function readSrc(){const m=/^\?(ig|dm|tg|wa)(-ru)?(?=[&=]|$)/.exec(location.search);if(!m)return;
  pageSrc=m[1];if(m[2])lang="ru";
  try{localStorage.setItem(SRC_KEY,JSON.stringify({k:m[1],t:Date.now()}));if(m[2])localStorage.setItem("fati_lang","ru")}catch(e){}
  history.replaceState(null,"",location.pathname+location.hash)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({cart,f:Object.fromEntries(["f_name","f_phone","f_addr","f_date","f_time","f_note"].map(id=>[id,val(id)])),dlv:segV("f_dlv"),pay:segV("f_pay"),payU:payTouched}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({cart,geo,f:Object.fromEntries(["f_name","f_phone","f_addr","f_date","f_time","f_note"].map(id=>[id,val(id)])),dlv:segV("f_dlv"),pay:segV("f_pay"),payU:payTouched}))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;
  (d.cart||[]).forEach(c=>{if(c.type==="item"?byId(c.id):(BOXES[c.box]&&c.items.every(byId)))cart.push(c)});
+ if(d.geo&&isFinite(d.geo.lat)&&isFinite(d.geo.lng))geo={lat:+d.geo.lat,lng:+d.geo.lng};
  Object.entries(d.f||{}).forEach(([k,v])=>{if($("#"+k))$("#"+k).value=v});
  if(d.payU){payTouched=true;savedPay=d.pay}[["f_dlv",d.dlv],["f_pay",d.payU?(d.pay==="card"?"payme":d.pay):""]].forEach(([g,v])=>{const b=$(`#${g} [data-v="${v}"]`);if(b)b.click()})}catch(e){}}
 $("#dform").addEventListener("input",ev=>{ev.target.classList.remove("bad");$("#ferr").textContent="";save()});
@@ -865,7 +925,7 @@ const cur=$("#cur");if(matchMedia("(hover:hover)").matches){addEventListener("mo
  document.addEventListener("mouseover",e=>cur.classList.toggle("big",!!e.target.closest(".pc,.bx,.hscroll figure,.igrid a")))}
 
 try{const l=localStorage.getItem("fati_lang");if(l&&T[l])lang=l}catch(e){}
-readSrc();
+readSrc();appInit();
 load();i18n();observe();onScroll();
 addEventListener("load",()=>{setTimeout(()=>{$("#loader").classList.add("done");$(".hero").classList.add("go")},900)});
 setTimeout(()=>{$("#loader").classList.add("done");$(".hero").classList.add("go")},3500);
