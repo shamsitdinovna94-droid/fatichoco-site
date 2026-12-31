@@ -131,11 +131,11 @@ nav a:hover::after{width:100%}
 .chips button.on,.chips button:hover{background:var(--bur);border-color:var(--bur);color:var(--iv)}
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 @media(max-width:1100px){.pgrid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:720px){.pgrid{grid-template-columns:repeat(2,1fr);gap:10px}}
+@media(max-width:720px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .pc{position:relative;background:#fff;cursor:pointer;transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .4s;display:flex;flex-direction:column}
 .pc.hide{display:none}
 .pc:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(36,18,20,.12)}
-.pc .ph{aspect-ratio:1;overflow:hidden;background:#f3f1ef}
+.pc .ph{flex:none;aspect-ratio:1;overflow:hidden;background:#f3f1ef}
 .pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .pc:hover .ph img{transform:scale(1.08)}
 .pc .bd{padding:16px 18px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex:1}
@@ -147,6 +147,8 @@ nav a:hover::after{width:100%}
 .pc .qty{display:none;flex:none;align-items:center;gap:4px;border:1px solid var(--bur);border-radius:40px;padding:3px}
 .pc .qty button{width:30px;height:30px;border-radius:50%;color:var(--bur);font-size:18px;display:grid;place-items:center}.pc .qty button:hover{background:var(--iv)}
 .pc .qty b{min-width:18px;text-align:center;font-weight:600;color:var(--bur)}
+@media(max-width:400px){.pc .bd{padding:14px 8px 14px 12px}.pc .add{position:absolute;right:8px;bottom:10px;width:36px;height:36px}.pc h3+.pr{margin-top:18px}}
+@media(max-width:340px){.pc .bd{padding-left:8px}.pc h3{font-size:20px}.pc .pr{font-size:12px}.pc .add{right:4px;bottom:8px;width:32px;height:32px}}
 @media(max-width:720px){.pc.incart .bd{flex-direction:column;align-items:stretch}.pc .qty{justify-content:space-between}}
 .pc.incart{box-shadow:0 0 0 2px var(--bur)}.pc.incart .add{display:none}.pc.incart .qty{display:flex}
 .pc .inb{position:absolute;top:12px;right:12px;background:var(--bur);color:var(--iv);font-size:11px;letter-spacing:.06em;padding:5px 10px;border-radius:20px;opacity:0;transform:scale(.8);transition:.3s var(--ease);pointer-events:none}.pc .inb em{font-style:normal}
