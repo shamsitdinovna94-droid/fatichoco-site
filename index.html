@@ -727,7 +727,7 @@ $("#mbox").onclick=()=>{toSlot(mId);closeModal();if(APP){appTab("box");return}lo
 
 /* cart */
 function addItem(id,from){const it=cart.find(c=>c.type==="item"&&c.id===id);if(it)it.q++;else cart.push({type:"item",id,q:1});
- flyFrom(from,`img/${byId(id).img}.jpg`);renderCart();toast(tx("added"))}
+ track("AddToCart");flyFrom(from,`img/${byId(id).img}.jpg`);renderCart();toast(tx("added"))}
 function flyFrom(el,src){if(!el)return;const r=el.getBoundingClientRect(),t=$("#cartBtn").getBoundingClientRect();const f=document.createElement("img");f.src=src;f.className="fly";
  f.style.left=r.left+r.width/2-30+"px";f.style.top=r.top+r.height/2-30+"px";document.body.appendChild(f);
  requestAnimationFrame(()=>{f.style.left=t.left+t.width/2-10+"px";f.style.top=t.top+t.height/2-10+"px";f.style.width="20px";f.style.height="20px";f.style.opacity=".3"});setTimeout(()=>f.remove(),850)}
@@ -809,7 +809,7 @@ async function send(ch){if(sending)return;const e=check();$("#ferr").textContent
  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),25000);let res=null;
  try{const r=await fetch(CONTACT.orderApi,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload()),redirect:"follow",signal:ac.signal});res=await r.json()}catch(err){res=null}
  clearTimeout(t);sending=false;btn.disabled=false;btn.textContent=tx("send_wa");
- if(res&&res.ok){if(res.no)lastNo=res.no;saveMe();showDone("api",res)}else showDone("fail")}
+ if(res&&res.ok){if(res.no)lastNo=res.no;track("Lead");saveMe();showDone("api",res)}else showDone("fail")}
 $("#okAgain").onclick=()=>go("tg",lastMsg);
 $("#okNew").onclick=()=>{cart.length=0;lastNo="";["f_note"].forEach(id=>$("#"+id).value="");$("#done").classList.remove("on");renderCart();closeCart()};
 $$(".seg").forEach(g=>g.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
@@ -926,7 +926,7 @@ $("#bRand").onclick=()=>{slots=chef(curBox);setMode=true;renderBuilder()};
 $("#bClr").onclick=()=>{slots=[];setMode=false;renderBuilder()};
 $("#bAdd").onclick=()=>{if(!slots.length){toast(tx("boxempty"));return}
  if(setMode)cart.push({type:"set",box:curBox,items:[...slots],q:1});else cart.push({type:"box",box:curBox,items:[...slots],q:1});
- curBox="";slots=[];setMode=false;renderBuilder();renderCart();openCart()};
+ track("AddToCart");curBox="";slots=[];setMode=false;renderBuilder();renderCart();openCart()};
 $$(".bx").forEach(b=>b.onclick=()=>{pickBox(b.dataset.box);document.getElementById("builder").scrollIntoView({behavior:"smooth"})});
 
 /* hero slideshow */
@@ -958,6 +958,13 @@ const cur=$("#cur");if(matchMedia("(hover:hover)").matches){addEventListener("mo
 try{const l=localStorage.getItem("fati_lang");if(l&&T[l])lang=l}catch(e){}
 readSrc();appInit();
 load();i18n();observe();onScroll();
+/* Пиксель Meta: пока PIXEL_ID пустой, ничего не загружается. Внутри Telegram (?app=1) выключен: там в адресе ключ чата клиента.
+   Отправляем только просмотр, корзину и заявку. Имя, телефон и адрес не отправляем, автосбор данных форм выключен. */
+const PIXEL_ID="";
+function track(ev){if(window.fbq)try{fbq("track",ev)}catch(e){}}
+if(/^\d{10,20}$/.test(PIXEL_ID)&&!APP&&location.hostname==="fatichoco.uz"){
+ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+ fbq("set","autoConfig",false,PIXEL_ID);fbq("init",PIXEL_ID);track("PageView")}
 addEventListener("load",()=>{setTimeout(()=>{$("#loader").classList.add("done");$(".hero").classList.add("go")},900)});
 setTimeout(()=>{$("#loader").classList.add("done");$(".hero").classList.add("go")},3500);
 </script>
